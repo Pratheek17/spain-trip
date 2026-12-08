@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spain 15 Nights — Three Itinerary Options</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8f9fa;
+  --surface2: #f1f3f5;
+  --surface-hover: #e9ecef;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-hover: #4338ca;
+  --border: #e5e7eb;
+  --border-light: #f0f0f0;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font); background: var(--surface); color: var(--text); line-height: 1.6; }
+.hero { text-align:center; padding:48px 20px 32px; background:var(--bg); border-bottom:1px solid var(--border); }
+.hero h1 { font-size:1.8rem; font-weight:700; color:var(--text); margin-bottom:6px; }
+.hero p { color:var(--text-muted); font-size:0.95rem; max-width:680px; margin:0 auto; }
+.stats { display:flex; justify-content:center; gap:32px; margin-top:20px; flex-wrap:wrap; }
+.stat-num { font-size:1.6rem; font-weight:700; color:var(--accent); }
+.stat-label { font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+.controls { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:10px 20px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.controls input { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:var(--radius); font-size:0.85rem; width:260px; outline:none; }
+.controls input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+.controls button { background:var(--bg); border:1px solid var(--border); color:var(--text-muted); padding:7px 14px; border-radius:var(--radius); cursor:pointer; font-size:0.8rem; transition:all 0.15s; }
+.controls button:hover, .controls button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.container { max-width:960px; margin:0 auto; padding:20px 16px; }
+.card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); margin-bottom:10px; box-shadow:var(--shadow-sm); transition:all 0.2s; }
+.card:hover { box-shadow:var(--shadow-md); }
+.card-header { padding:18px 24px; cursor:pointer; position:relative; }
+.card-title { font-size:1.1rem; font-weight:600; color:var(--text); margin:0; padding-right:24px; }
+.card-subtitle { font-size:0.85rem; color:var(--text-muted); margin:2px 0 0; }
+.card-meta { display:flex; gap:8px; align-items:center; margin-bottom:4px; flex-wrap:wrap; }
+.card-toggle { position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:1.1rem; color:var(--text-muted); transition:transform 0.3s; }
+.card.open .card-toggle { transform:translateY(-50%) rotate(180deg); }
+.card-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.card.open .card-body { max-height:50000px; }
+.badge { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.8px; padding:2px 8px; border-radius:4px; font-weight:600; }
+.badge-primary { background:var(--accent-light); color:var(--accent); }
+.badge-secondary { background:#f0fdf4; color:#16a34a; }
+.badge-muted { background:var(--surface2); color:var(--text-muted); }
+.badge-amber { background:#fffbeb; color:#d97706; }
+.bullets-container { padding:0 24px 20px; }
+.bullet { border-left:3px solid var(--border); padding:10px 14px; margin-bottom:3px; cursor:pointer; border-radius:0 var(--radius) var(--radius) 0; transition:all 0.15s; position:relative; }
+.bullet:hover { background:var(--surface); border-left-color:var(--accent); }
+.bullet.expanded { background:var(--surface); border-left-color:var(--accent); }
+.bullet-summary { display:flex; align-items:flex-start; gap:10px; }
+.bullet-num { background:var(--accent-light); color:var(--accent); min-width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:600; flex-shrink:0; }
+.bullet-text { font-size:0.9rem; flex:1; }
+.bullet-arrow { color:var(--text-muted); font-size:0.75rem; transition:transform 0.3s; flex-shrink:0; margin-top:4px; }
+.bullet.expanded .bullet-arrow { transform:rotate(180deg); }
+.bullet-detail { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+.bullet.expanded .bullet-detail { max-height:5000px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
+.bullet-detail p { font-size:0.88rem; line-height:1.75; color:var(--text-muted); margin-bottom:6px; }
+.vs-table { width:100%; border-collapse:collapse; margin:0; font-size:0.86rem; }
+.vs-table th, .vs-table td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--border-light); vertical-align:top; }
+.vs-table th { font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); background:var(--surface); }
+.vs-table td:first-child { font-weight:600; color:var(--text); width:20%; }
+.vs-table .win { background:#f0fdf4; }
+.vs-table-wrap { padding:0 24px 20px; overflow-x:auto; }
+.verdict { margin:0 24px 20px; padding:16px 20px; background:var(--accent-light); border:1px solid #c7d2fe; border-radius:var(--radius); }
+.verdict strong { color:var(--accent); }
+.verdict p { font-size:0.9rem; line-height:1.7; }
+.chart-container { padding:16px 24px; }
+.chart-title { font-size:0.9rem; color:var(--accent); margin-bottom:10px; font-weight:600; }
+.chart-note { font-size:0.75rem; color:var(--text-muted); margin-top:6px; font-style:italic; }
+canvas { max-width:100%; height:auto !important; }
+.section-label { text-align:center; padding:28px 0 12px; color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; }
+.comment-btn { display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:var(--accent); color:#fff; border:none; border-radius:var(--radius); padding:4px 10px; font-size:0.7rem; cursor:pointer; z-index:10; }
+.bullet:hover .comment-btn { display:block; }
+.comment-form { margin-top:8px; display:flex; gap:6px; }
+.comment-form textarea { flex:1; border:1px solid var(--border); border-radius:var(--radius); padding:6px 10px; font-size:0.82rem; font-family:var(--font); resize:vertical; min-height:36px; }
+.comment-form button { background:var(--accent); color:#fff; border:none; border-radius:var(--radius); padding:6px 14px; font-size:0.78rem; cursor:pointer; }
+.comment-form button:hover { background:var(--accent-hover); }
+.comment-toast { position:fixed; bottom:20px; right:20px; background:#10b981; color:#fff; padding:10px 20px; border-radius:var(--radius); font-size:0.85rem; z-index:9999; animation:fadeOut 2s 1s forwards; }
+@keyframes fadeOut { to { opacity:0; } }
+@media (max-width:640px) {
+  .hero h1 { font-size:1.4rem; }
+  .controls input { width:100%; }
+  .card-header { padding:14px 16px; }
+  .bullets-container { padding:0 12px 16px; }
+  .vs-table-wrap { padding:0 12px 16px; }
+}
+@media print { .card-body { max-height:none !important; } .controls { display:none; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Spain, 15 Nights — Three Ways</h1>
+  <p>Two adults + one 5-year-old (water play, animals, anything playful; not a museum person). Slow-paced, nature-leaning, all-train, May 2027. Built on the hub-and-spoke rule: few bases, optional day trips, no forced marches.</p>
+  <div class="stats">
+    <div><div class="stat-num">15n</div><div class="stat-label">All options</div></div>
+    <div><div class="stat-num">3-4</div><div class="stat-label">Bases each</div></div>
+    <div><div class="stat-num">0</div><div class="stat-label">Museums required</div></div>
+    <div><div class="stat-num">A</div><div class="stat-label">Recommended</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search..." oninput="filterItems()">
+  <button onclick="filterCategory(0)" class="active" data-filter="0" id="btn-all">All</button>
+  <button onclick="filterCategory(1)" data-filter="1">Verdict</button>
+  <button onclick="filterCategory(2)" data-filter="2">Option A</button>
+  <button onclick="filterCategory(3)" data-filter="3">Option B</button>
+  <button onclick="filterCategory(4)" data-filter="4">Option C</button>
+  <button onclick="expandAll()">Expand All</button>
+  <button onclick="collapseAll()">Collapse All</button>
+</div>
+
+<div class="container">
+
+<div class="section-label">Verdict &amp; Ground Rules</div>
+
+<div class="card open" data-category="1">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Recommendation</span></div>
+    <h3 class="card-title">Pick Option A — the Mediterranean Arc — unless one sentence below changes your mind</h3>
+    <p class="card-subtitle">All three obey your rules: max 4 bases, every strenuous thing optional, kid anchor + adult payoff every day</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="verdict">
+      <p><strong>Option A (Barcelona &rarr; Valencia &rarr; Seville &rarr; M&aacute;laga)</strong> packs the maximum water-animals-play density per transit hour: two of Europe's best aquariums, two Bioparcs, four beach cities, and it ends with four nights of pure Costa del Sol decompression. Take it by default.</p>
+      <p style="margin-top:8px"><strong>Take B instead</strong> if "deep Andalusia + Atlantic wildlife" excites you more than Barcelona — it trades Gaud&iacute; for whale-watching, the Jerez horse ballet and C&aacute;diz beach life.</p>
+      <p style="margin-top:8px"><strong>Take C instead</strong> if you want the absolute slowest trip: only 2 hotel changes in 15 nights, everything else a day trip.</p>
+    </div>
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">1</span><span class="bullet-text">What the Reddit thread taught us (and what we folded in)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Five lessons survived scrutiny: (1) stay in M&aacute;laga, not Nerja &mdash; Nerja is a small couples resort, M&aacute;laga has the life, and Nerja works as a day trip; (2) Valencia is a top-tier 3-4 day stop that first-timers skip because "it's city-focused" &mdash; for a kid it is the single best city in Spain; (3) never chain far-apart cities (Granada&harr;Barcelona kills a day) &mdash; all three options move only between adjacent regions; (4) fewer bases = actually savouring Spain &mdash; the commenter who spent 31 days in Valencia alone was the wisest voice in the thread; (5) C&aacute;diz/Jerez are easy wins from Seville. One expectation-setter: mainland Spanish beaches are pleasant, not Maldives &mdash; a 5-year-old could not care less, sand is sand.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">2</span><span class="bullet-text">Granada/Alhambra is deliberately absent from all three options</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>The Alhambra is a 3-4 hour ticketed walk through palaces &mdash; the exact thing your son doesn't enjoy, in a city that is all about that one sight. It also sits off the main rail spine. It was already cut from the parents-friendly plan; it stays cut from the kid-first plan for the same reason. It will still be there when he's 12 and reading about the Reconquista.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">3</span><span class="bullet-text">The daily operating system: kid anchor in the morning, adult payoff around it</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Every day below names one kid anchor (aquarium, beach, boat, park, ride) and one adult payoff (tapas street, viewpoint, architecture, wine). Mornings belong to the anchor when energy is high; adults get long lunches and evening strolls &mdash; Spain's late rhythm (dinner at 8:30-9) actually suits a kid who napped at 3. If a day collapses, every city here has a park-and-ice-cream fallback within 15 minutes.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">4</span><span class="bullet-text">May weather and water: warm everywhere, Med swimmable by late May</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Expected May daytime: Barcelona/Valencia 22-25&deg;C, Seville 27-32&deg;C (book a hotel with a pool &mdash; non-negotiable), M&aacute;laga 24-26&deg;C, Madrid 22-26&deg;C, C&aacute;diz 23-25&deg;C. Sea temperature: Mediterranean ~18-20&deg;C by late May &mdash; cold for adults, irrelevant to a 5-year-old; Atlantic at C&aacute;diz ~17-18&deg;C and windier. Aim the trip at mid-to-late May for the warmest water. Seville afternoons = siesta/pool, always.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">5</span><span class="bullet-text">Flights and booking calendar</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Open-jaw from BLR: A = BCN in / AGP (M&aacute;laga) out &mdash; verify long-haul service at AGP (Qatar is seasonal there); fallback is the 2h40 AVE M&aacute;laga&rarr;Madrid and MAD out, which is painless. B = MAD in / AGP or MAD out. C = BCN in / MAD out, the cleanest pair (both Emirates/Qatar strongholds). Book AVE/Euromed on renfe.com 2-3 months out (Feb/Mar 2027); Oceanogr&agrave;fic, Bioparc, Tibidabo and the Jerez horse show all sell timed tickets online &mdash; book the week before, not months. Nothing on these itineraries sells out like the Alhambra does.</p></div>
+      </div>
+    </div>
+    <div class="vs-table-wrap">
+      <table class="vs-table">
+        <tr><th></th><th>A — Mediterranean Arc</th><th>B — Andalusia &amp; Atlantic</th><th>C — Two-and-a-Half Bases</th></tr>
+        <tr><td>Route</td><td>Barcelona 4 &rarr; Valencia 4 &rarr; Seville 3 &rarr; M&aacute;laga 4</td><td>Madrid 3 &rarr; Seville 4 &rarr; C&aacute;diz 4 &rarr; M&aacute;laga 4</td><td>Barcelona 6 &rarr; Valencia 5 &rarr; Madrid 4</td></tr>
+        <tr><td>Hotel changes</td><td>3</td><td>3</td><td class="win">2</td></tr>
+        <tr><td>Beach days possible</td><td class="win">8+</td><td>7</td><td>5</td></tr>
+        <tr><td>Animal headliners</td><td class="win">Oceanogr&agrave;fic, Bioparc Valencia, L'Aqu&agrave;rium BCN, Bioparc Fuengirola, dolphin boat</td><td>Whale/dolphin boat (Tarifa), Jerez horses, Seville peacocks, Bioparc Fuengirola, Madrid Zoo</td><td>Oceanogr&agrave;fic, Bioparc Valencia, L'Aqu&agrave;rium, Madrid Zoo + Faunia</td></tr>
+        <tr><td>Rail hours total</td><td>~8.5h</td><td>~8h</td><td class="win">~5h</td></tr>
+        <tr><td>Character</td><td>Max variety, warm finish</td><td>Deepest culture + wildest wildlife</td><td>Slowest, most local-life</td></tr>
+        <tr><td>Flights (BLR)</td><td>BCN in / AGP out (MAD fallback)</td><td>MAD in / AGP out (or MAD round trip)</td><td class="win">BCN in / MAD out — cleanest</td></tr>
+      </table>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">The trade-off in one picture</div>
+      <canvas id="chartOptions" height="190"></canvas>
+      <div class="chart-note">Kid-anchor count = distinct water/animal/play headliners reachable without a car. Rail hours = total inter-base transit.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Option A — The Mediterranean Arc (Recommended)</div>
+
+<div class="card" data-category="2">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Option A</span><span class="badge badge-secondary">Recommended</span><span class="badge badge-muted">BCN 4 &middot; VLC 4 &middot; SEV 3 &middot; AGP 4</span></div>
+    <h3 class="card-title">Barcelona &rarr; Valencia &rarr; Seville &rarr; M&aacute;laga</h3>
+    <p class="card-subtitle">Legs: BCN&rarr;VLC Euromed ~2h40 &middot; VLC&rarr;SEV direct ~4h (the one long leg — board after lunch, snacks + tablet) &middot; SEV&rarr;AGP ~2h</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D1</span><span class="bullet-text">Arrive Barcelona — land, walk, gelato, nothing else</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Base: Eixample near Passeig de Gr&agrave;cia (flat, stroller-grade pavements, playgrounds, metro everywhere). Evening amble past Casa Batll&oacute; lit up &mdash; a 5-year-old sees a dragon house, adults see Gaud&iacute;. Jet-lag rule: outdoors till local bedtime, no scheduled anything.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D2</span><span class="bullet-text">Ciutadella park rowboats + L'Aqu&agrave;rium shark tunnel</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Morning in Parc de la Ciutadella: rowboat on the lake (his first Spanish "water play"), mammoth statue, playgrounds. Afternoon L'Aqu&agrave;rium at Port Vell &mdash; the 80m shark tunnel is the hook. Adults: seafood lunch in Barceloneta between the two; evening Gothic Quarter stroll while he's stroller-dozing.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D3</span><span class="bullet-text">Park G&uuml;ell morning + Barceloneta beach afternoon</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Park G&uuml;ell at opening (book the first timed slot &mdash; cooler, emptier): to him it's a mosaic dragon and gingerbread houses, to you it's the city's best view. Beach afternoon at Barceloneta or quieter Bogatell &mdash; sandcastles, chiringuito lunch. One Sagrada Fam&iacute;lia drive-by or short visit fits here only if the morning went well; the outside alone is enough for this trip.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D4</span><span class="bullet-text">Tibidabo day — funicular up to a mountaintop amusement park</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>The whole day is transport-as-joy: vintage tram + funicular up Tibidabo to Spain's oldest amusement park &mdash; gentle rides built for exactly his age, with all of Barcelona below. Adults get the skyline and a long terrace lunch. Rainy-day swap: CosmoCaixa science museum, the one "museum" on earth he'd love (rainforest hall with live animals). Alternative for a mellower day: Montju&iuml;c cable car + castle lawns.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D5</span><span class="bullet-text">Euromed to Valencia (~2h40); Turia riverbed playground by evening</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Base: Ruzafa or anywhere bordering the Turia gardens. The Turia is the trip's secret weapon &mdash; a 9 km park in a drained riverbed crossing the whole city. Evening: walk to the Gulliver park, a giant climbable Gulliver where kids are the Lilliputians. Adults: horchata and Ruzafa's caf&eacute; streets.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D6</span><span class="bullet-text">Oceanogr&agrave;fic — Europe's largest aquarium, a full day without trying</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Belugas, sharks, penguins, dolphin shows, an underwater tunnel &mdash; inside the City of Arts and Sciences, whose white sci-fi shells and shallow pools are themselves a playground. This is the single best kid-day of the entire trip. Adults: the Calatrava architecture is the payoff; paella for dinner (Valencia is its birthplace &mdash; eat it at lunch like locals if you prefer, La Pepica on the beach).</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D7</span><span class="bullet-text">Bioparc morning + Malvarrosa beach afternoon</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Bioparc Valencia is the no-visible-cages immersion zoo &mdash; lemurs walk your path, elephants across a ravine, gorillas behind a waterfall. Afternoon: tram to Malvarrosa's wide sand. Two headline animal venues in two days is deliberate &mdash; this city is why Portugal got cut.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D8</span><span class="bullet-text">Albufera lagoon boat trip — the nature day</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Bus or taxi 30-40 min south to Albufera Natural Park: flat-bottomed boat ride on the lagoon among herons and rice paddies, the landscape that invented paella. Slow, cheap, beautiful &mdash; the exact "nature-driven" day you asked for. El Palmar village for lunch. Evening: bikes or a horse-carriage-free stroll in the Turia; pack for tomorrow's long train.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D9</span><span class="bullet-text">The long leg: direct train Valencia&rarr;Seville ~4h; Plaza de Espa&ntilde;a rowboats at dusk</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Board late morning, arrive mid-afternoon &mdash; one tablet-and-snacks train, the only 4-hour anything in this plan. Base: Arenal or the quiet edge of Santa Cruz, with a pool. Evening when the heat drops: Plaza de Espa&ntilde;a &mdash; rent the little rowboat on its moat canal, then tiles, horse carriages, and the trip's most theatrical square.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D10</span><span class="bullet-text">Alc&aacute;zar gardens (for the peacocks) + river cruise + flamenco at kid o'clock</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Do the Alc&aacute;zar as a garden visit, not a palace tour: free-roaming peacocks, fountains, hedge maze energy &mdash; 90 minutes and out, adults still see the courtyards en route. Siesta/pool through the heat. Late afternoon Guadalquivir river cruise (any kid loves a boat), then an early-evening family-friendly flamenco show &mdash; 5-year-olds are reliably transfixed by the stamping.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D11</span><span class="bullet-text">Mar&iacute;a Luisa park by bike-carriage; Triana for the adults</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Rent a family quadricycle in Mar&iacute;a Luisa park &mdash; pedal-carriage, ponds, doves, playgrounds. Lunch and azulejo-shopping across the river in Triana, the old potters' and flamenco quarter. Optional swap for the energetic: C&oacute;rdoba's Mezquita is 45 min by AVE &mdash; but with a 5-year-old the park day wins, and that's fine.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D12</span><span class="bullet-text">Train to M&aacute;laga (~2h); Muelle Uno port evening</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Base: Soho/centre near Muelle Uno, or Pedregalejo if you want full beach-village mode. Evening on Muelle Uno: port promenade, playgrounds, ice cream, the lit-up ferris wheel view. The last four nights are deliberately the easiest &mdash; decompression before the flight home.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D13</span><span class="bullet-text">Bioparc Fuengirola by train + beach afternoon</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Local train 40 min to Fuengirola: Bioparc (sister of Valencia's, strong on tigers, gorillas, lemurs &mdash; small enough for one morning), then beach + chiringuito lunch right there before training back. Adults: espetos &mdash; sardine skewers grilled on beach boats &mdash; are the region's whole food religion.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D14</span><span class="bullet-text">Dolphin-watching boat from Benalm&aacute;dena marina</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Short train/taxi to Benalm&aacute;dena's Puerto Marina: 2-hour dolphin-spotting cruises run daily in May, sightings very common on this coast. Back for a lazy Malagueta or Pedregalejo beach afternoon. Rainy-day swap: Selwo Marina or M&aacute;laga's Alcazaba ramparts (castle walls read as "fort", not "museum").</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D15</span><span class="bullet-text">Nerja day trip (caves + Balc&oacute;n) or pure beach-and-pool final day</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>If energy remains: bus ~1h to Nerja &mdash; the giant cave chambers genuinely wow small kids, then the Balc&oacute;n de Europa clifftop and a cove swim; the Reddit consensus was right that it's a day trip, not a base. If not: do absolutely nothing by the water, which is the point of ending here. Pack; fly out of AGP next morning (or 2h40 AVE to Madrid if the fare says MAD).</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Option B — Andalusia &amp; the Atlantic</div>
+
+<div class="card" data-category="3">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Option B</span><span class="badge badge-muted">MAD 3 &middot; SEV 4 &middot; C&Aacute;DIZ 4 &middot; AGP 4</span></div>
+    <h3 class="card-title">Madrid &rarr; Seville &rarr; C&aacute;diz &rarr; M&aacute;laga</h3>
+    <p class="card-subtitle">Legs: MAD&rarr;SEV AVE 2h30 &middot; SEV&rarr;C&aacute;diz 1h45 &middot; C&aacute;diz&rarr;M&aacute;laga ~4h (change at Seville — the one clunky leg)</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D1</span><span class="bullet-text">Arrive Madrid — Retiro park landing</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Base: Retiro edge / Barrio de las Letras. Evening in El Retiro: Crystal Palace, peacocks in the formal gardens, playgrounds. MAD has the best BLR connectivity of any Spanish airport &mdash; that's half of why this option exists.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D2</span><span class="bullet-text">Retiro rowboats + Telef&eacute;rico cable car over Casa de Campo</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Morning rowboat on the Retiro lake (the monument steps make it feel like a mini-sea). Afternoon: the Telef&eacute;rico cable car floats over the river and Casa de Campo park &mdash; pure ride-joy. Adults: churros at San Gin&eacute;s, evening on Plaza Mayor. Parent-shift option: one adult slips into the Prado for 90 minutes while the other does playground duty &mdash; the only museum concession in all three options, and it's optional.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D3</span><span class="bullet-text">Madrid Zoo Aquarium or Faunia — pick one, not both</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Zoo Aquarium (in Casa de Campo, pandas, combined zoo+aquarium) or Faunia (smaller, ecosystem-themed, penguin hall, more walkable for small legs) &mdash; Faunia for a 5-year-old if forced to choose. Early dinner; tomorrow is a travel morning.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D4</span><span class="bullet-text">AVE to Seville (2h30); Plaza de Espa&ntilde;a rowboats at dusk</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Same Seville base rule as Option A: Arenal/Santa Cruz edge, hotel with pool, Plaza de Espa&ntilde;a boat in the golden hour. Seville gets 4 nights here (vs 3 in A) because C&oacute;rdoba and the horse city of Jerez both become easy spokes.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D5</span><span class="bullet-text">Alc&aacute;zar peacock gardens + river cruise + early flamenco</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Identical shape to Option A's D10 &mdash; gardens-first Alc&aacute;zar, pool siesta, Guadalquivir boat, early family flamenco. It's the best Seville day regardless of which option wins.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D6</span><span class="bullet-text">Jerez day trip — the dancing horses</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Train ~1h to Jerez: the Royal Andalusian School of Equestrian Art's "How the Andalusian Horses Dance" show (typically Tue/Thu mid-day &mdash; align the week around it, book ahead) &mdash; for a horse-and-animal kid this is a core memory. Adults: Jerez is sherry's hometown; a bodega tasting fits the same afternoon while he naps in the stroller. This day is why Option B exists.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D7</span><span class="bullet-text">Mar&iacute;a Luisa park quadricycle + Triana — or C&oacute;rdoba spoke</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Slow park-and-river day as in Option A; the C&oacute;rdoba Mezquita (45 min AVE) remains the adult-interest alternative if the week has gone smoothly and someone's itching for it.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D8</span><span class="bullet-text">Train to C&aacute;diz (1h45) — Europe's oldest city, built for barefoot evenings</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Base: old town near Playa de la Caleta. C&aacute;diz is a sea-walled peninsula town: ramparts to run along, two sea forts, fried-fish paper cones, and a beach inside the old city. It is the slowest, most local stop in any of the three options &mdash; the anti-Barcelona.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D9</span><span class="bullet-text">La Caleta beach + Castillo de San Sebasti&aacute;n causeway</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>The Caleta cove is calm, shallow and framed by two forts &mdash; the best toddler-to-kid beach geometry on the whole Atlantic coast. Walk the causeway to the fort at low tide, crab-spotting on the rocks. Adults: sunset from the ramparts with a glass of manzanilla.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D10</span><span class="bullet-text">Whale and dolphin watching in the Strait of Gibraltar (Tarifa day trip)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Bus ~1h40 to Tarifa, where Atlantic meets Mediterranean: 2-hour whale-watching boats (FIRMM and others) run from April &mdash; pilot whales and common/striped dolphins are near-guaranteed in May, sperm whales possible. The wildest wildlife day available anywhere in Spain without a car. Windy &mdash; take layers; book a morning sailing and check the swell forecast the night before.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D11</span><span class="bullet-text">Playa de la Victoria day — big-sand decompression</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>C&aacute;diz's long modern beach: miles of sand, promenade, beach bars. Nothing scheduled. This is the "slow, nature-driven" dial turned to maximum.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D12</span><span class="bullet-text">To M&aacute;laga (~4h, change in Seville); Muelle Uno evening</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>The option's one clunky travel day &mdash; split it with a 2-hour Seville station lunch stop if you'd rather two short hops than one long one. Then the same M&aacute;laga finish as Option A.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D13</span><span class="bullet-text">Bioparc Fuengirola + beach</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>As Option A D13 &mdash; train to Fuengirola, Bioparc morning, chiringuito beach afternoon.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D14</span><span class="bullet-text">Dolphin boat from Benalm&aacute;dena + Malagueta afternoon</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>As Option A D14. Yes, that's potentially two cetacean boats in one trip (Tarifa + here) &mdash; if the Tarifa sailing delivered, swap this for Selwo Marina or a pure beach day.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D15</span><span class="bullet-text">Nerja caves day trip or nothing-by-the-water final day</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>As Option A D15. Fly AGP, or AVE to Madrid for the MAD departure &mdash; which also makes this option bookable as a simple MAD round trip if open-jaw pricing disappoints.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Option C — Two-and-a-Half Bases</div>
+
+<div class="card" data-category="4">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Option C</span><span class="badge badge-muted">BCN 6 &middot; VLC 5 &middot; MAD 4</span></div>
+    <h3 class="card-title">Barcelona &rarr; Valencia &rarr; Madrid — the slow-travel purist's version</h3>
+    <p class="card-subtitle">Only 2 hotel changes in 15 nights &middot; legs: BCN&rarr;VLC 2h40, VLC&rarr;MAD 1h50 &middot; cleanest flights (BCN in / MAD out)</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D1-6</span><span class="bullet-text">Barcelona, 6 nights: everything Option A does, plus a beach-town day trip and a theme-park day</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Days 1-4 as Option A (arrival stroll, Ciutadella + aquarium, Park G&uuml;ell + beach, Tibidabo). Day 5: train 40 min to Sitges &mdash; palm-lined promenade, gentle family beaches, whitewashed lanes; the "coastal village" fix without changing hotels. Day 6: either PortAventura near Tarragona (~1h10 direct train to its own station &mdash; S&eacute;samoAventura is a full Sesame Street land for exactly his age) or Montserrat's rack railway and cable car for the mountain-nature day. Six nights means nobody ever rushes breakfast.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D7-11</span><span class="bullet-text">Valencia, 5 nights: the full kid program at half pace</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Oceanogr&agrave;fic, Bioparc, Gulliver and Turia bikes, Malvarrosa beach, Albufera lagoon boats &mdash; the Option A program spread across five days instead of four, with an afternoon horchata ritual. Optional spoke: X&agrave;tiva's hilltop castle (40 min train) &mdash; a real castle on a real hill, drawbridge energy, zero museum content. This stretch is the Reddit commenter's "31 days in Valencia" wisdom in miniature.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D12-15</span><span class="bullet-text">Madrid, 4 nights: parks, rowboats, cable car, zoo — and the flight home from MAD</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Retiro rowboats and playgrounds, the Telef&eacute;rico over Casa de Campo, Zoo Aquarium or Faunia, and Parque de Atracciones' kid zone next to the zoo if he's a ride fiend. Adults shift-visit the Prado and eat extremely well (Mercado de San Miguel early, before crowds). Toledo (35 min) is the adult-interest spoke if wanted. Flying out of MAD is the easiest BLR departure of all three options.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">&#916;</span><span class="bullet-text">What C gives up — and who should take it anyway</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>No Andalusia at all: no Seville, no flamenco, no peacock gardens, and the beaches are the trip's weakest set (city beaches + Sitges, no Costa del Sol). In exchange: two hotel changes total, ~5 rail hours across 15 nights, and the deepest version of "live like a local for a while" &mdash; which is exactly what the best Reddit advice kept pushing. Take C if the packing-cube grind is what you dread most; take A if you want the fuller Spain.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center; color:var(--text-muted); font-size:0.75rem; padding:12px 0 32px;">
+Built 2026-11-29 on: kid profile (5y, water/animals/play, no museums), 2 adults, slow + nature-driven, all-train, May 2027 target &middot; Reddit thread lessons folded in &middot; Supersedes the Iberia 4-base plan for this squad &middot; Prior docs: france-vs-spain-decision.html, Iberia-14n-HubSpoke.md, Spain-Portugal-Circuits.md
+</p>
+
+</div>
+
+<script>
+let activeFilter = 0;
+
+function filterItems() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const cat = parseInt(card.dataset.category || '0');
+    const matchSearch = !q || text.includes(q);
+    const matchCat = activeFilter === 0 || cat === activeFilter;
+    card.style.display = (matchSearch && matchCat) ? '' : 'none';
+  });
+}
+
+function filterCategory(c) {
+  activeFilter = c;
+  document.querySelectorAll('.controls button[data-filter]').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-filter="${c}"]`).classList.add('active');
+  filterItems();
+}
+
+function expandAll() {
+  document.querySelectorAll('.card').forEach(c => { if (c.style.display !== 'none') c.classList.add('open'); });
+}
+
+function collapseAll() {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.bullet').forEach(b => b.classList.remove('expanded'));
+}
+
+function initChart(id) {
+  if (id !== 'chartOptions') return;
+  const ctx = document.getElementById('chartOptions');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Kid anchors (water/animal/play)', 'Beach days possible', 'Rail hours', 'Hotel changes'],
+      datasets: [
+        { label: 'A — Med Arc', data: [14, 8, 8.5, 3], backgroundColor: '#4f46e5' },
+        { label: 'B — Andalusia/Atlantic', data: [12, 7, 8, 3], backgroundColor: '#f59e0b' },
+        { label: 'C — 2.5 Bases', data: [12, 5, 5, 2], backgroundColor: '#10b981' }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const obs = new MutationObserver(muts => {
+    muts.forEach(m => {
+      if (m.target.classList.contains('open')) {
+        const canvas = m.target.querySelector('canvas');
+        if (canvas && !canvas.dataset.init) {
+          canvas.dataset.init = '1';
+          if (typeof initChart === 'function') initChart(canvas.id);
+        }
+      }
+    });
+  });
+  document.querySelectorAll('.card').forEach(c => obs.observe(c, { attributes: true, attributeFilter: ['class'] }));
+  const openCanvas = document.querySelector('.card.open canvas');
+  if (openCanvas && !openCanvas.dataset.init) { openCanvas.dataset.init = '1'; initChart(openCanvas.id); }
+});
+
+// Commenting — posts to feedback server (relative URL so it works over Tailscale)
+(function(){
+  const FEEDBACK_URL = '/feedback';
+  document.querySelectorAll('.bullet').forEach(bullet => {
+    const btn = document.createElement('button');
+    btn.className = 'comment-btn';
+    btn.textContent = 'Comment';
+    btn.onclick = function(e) {
+      e.stopPropagation();
+      if (bullet.querySelector('.comment-form')) return;
+      const form = document.createElement('div');
+      form.className = 'comment-form';
+      form.innerHTML = '<textarea placeholder="Your feedback..."></textarea><button type="button">Send</button>';
+      form.querySelector('button').onclick = function(ev) {
+        ev.stopPropagation();
+        const text = form.querySelector('textarea').value.trim();
+        if (!text) return;
+        const card = bullet.closest('.card');
+        const payload = {
+          comment: text,
+          section: card ? card.querySelector('.card-title')?.textContent || '' : '',
+          target: bullet.querySelector('.bullet-text')?.textContent?.slice(0, 200) || '',
+          bullet_num: bullet.querySelector('.bullet-num')?.textContent || ''
+        };
+        fetch(FEEDBACK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })
+          .then(r => { if(r.ok){ form.remove(); showToast('Feedback sent!'); } else { showToast('Error sending feedback'); } })
+          .catch(() => showToast('Server not running'));
+      };
+      bullet.appendChild(form);
+      form.querySelector('textarea').focus();
+    };
+    bullet.querySelector('.bullet-summary').appendChild(btn);
+  });
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'comment-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+})();
+</script>
+</body>
+</html>

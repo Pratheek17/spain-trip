@@ -1,0 +1,373 @@
+{
+  "trip": {
+    "title": "Spain - The Full South",
+    "subtitle": "Madrid to Barcelona - May 2027",
+    "start": "2027-05-12",
+    "end": "2027-05-27",
+    "home": "Bangalore (BLR)",
+    "travelers": "2 adults + 1 child (age 5)",
+    "pax": 3,
+    "childAge": 5,
+    "diet": "Eggetarian",
+    "clocks": [
+      { "label": "India", "tz": "Asia/Kolkata" },
+      { "label": "Dubai", "tz": "Asia/Dubai" },
+      { "label": "Auckland", "tz": "Pacific/Auckland" }
+    ]
+  },
+  "countries": [
+    {
+      "name": "Spain",
+      "flag": "🇪🇸",
+      "tz": "Europe/Madrid",
+      "currency": { "code": "EUR", "symbol": "€", "inrRate": 100.53, "asOf": "2026-12-07" },
+      "emergency": "112 (general)",
+      "embassy": "Embassy of India, Madrid: +34 913 098 870",
+      "tipping": "Not expected. Round up or leave €1-2 for good table service. Never tip at the bar.",
+      "phrases": [
+        { "local": "Hola / Gracias", "means": "Hello / Thank you" },
+        { "local": "La cuenta, por favor", "means": "The bill, please" },
+        { "local": "Una cana y un mosto, por favor", "means": "A small draft beer and a grape juice (for the kid), please" },
+        { "local": "Sin carne ni pescado, con huevo vale", "means": "No meat or fish, egg is fine" },
+        { "local": "Donde hay un parque infantil?", "means": "Where is a playground?" }
+      ],
+      "cities": ["Madrid", "Cadiz", "Seville", "Granada", "Valencia", "Barcelona"]
+    }
+  ],
+  "flights": [
+    { "leg": "BLR → Madrid (MAD)", "date": "2027-05-11", "airline": "TBD (Emirates/Qatar via Gulf)", "flightNo": "TBD", "pnr": "TBD", "notes": "Overnight into MAD morning of May 12. Tracker shows ~INR 31,600 one-way (Dec 2026). Book NOW window." },
+    { "leg": "Granada (GRX) → Valencia (VLC)", "date": "2027-05-22", "airline": "Vueling (new route, loads Mar 2027)", "flightNo": "TBD", "pnr": "TBD", "notes": "1h05 direct, Tue/Thu/Sat only in May. Book the Saturday morning rotation when schedule opens. Fallback: Renfe via Madrid ~5.5-6h." },
+    { "leg": "Barcelona (BCN) → BLR", "date": "2027-05-27", "airline": "TBD (Emirates/Qatar via Gulf)", "flightNo": "TBD", "pnr": "TBD", "notes": "Evening Gulf-hub departure. Tracker shows ~INR 32,600 one-way (Dec 2026)." }
+  ],
+  "circuit": [
+    { "city": "Madrid", "nights": 2 },
+    { "city": "Cadiz", "nights": 3 },
+    { "city": "Seville", "nights": 3 },
+    { "city": "Granada", "nights": 2 },
+    { "city": "Valencia", "nights": 3 },
+    { "city": "Barcelona", "nights": 2 }
+  ],
+  "stays": [
+    {
+      "city": "Madrid",
+      "name": "TBD - shortlist: Living Atocha Apartments / Cosy Apartment Barrio de las Letras / Apartamento Retiro",
+      "address": "TBD (base: Atocha / Barrio de las Letras)",
+      "checkIn": "2027-05-12 15:00",
+      "checkOut": "2027-05-14 10:00",
+      "bookingRef": "TBD",
+      "map": "https://www.google.com/maps/search/?api=1&query=Barrio+de+las+Letras+Madrid",
+      "supermarkets": [
+        { "name": "Mercadona", "walk": "Ronda de Atocha, ~5 min", "hours": "Mon-Sat 09:00-21:30, closed Sun", "map": "https://www.google.com/maps/search/?api=1&query=Mercadona+Ronda+de+Atocha+Madrid" },
+        { "name": "Carrefour Express", "walk": "Plaza del Angel 11, ~10 min", "hours": "Daily till ~midnight", "map": "https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Plaza+del+Angel+Madrid" }
+      ],
+      "transport": [
+        { "name": "Atocha station (all AVE/Alvia south)", "type": "Train", "walk": "5-15 min from base", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Atocha+Madrid" }
+      ],
+      "veg": [
+        { "name": "Lateral (Santa Ana)", "walk": "~10 min", "note": "Polished tapas, several veg/egg options, pram-friendly", "map": "https://www.google.com/maps/search/?api=1&query=Lateral+Plaza+Santa+Ana+Madrid" }
+      ]
+    },
+    {
+      "city": "Cadiz",
+      "name": "TBD - shortlist: Parador de Cadiz (pool, book first) / Casa Playa Caleta (Airbnb) / Cadiz Time 1 (Airbnb, lift)",
+      "address": "TBD (base: La Vina / La Caleta)",
+      "checkIn": "2027-05-14 15:00",
+      "checkOut": "2027-05-17 11:00",
+      "bookingRef": "TBD",
+      "map": "https://www.google.com/maps/search/?api=1&query=Playa+La+Caleta+Cadiz",
+      "supermarkets": [
+        { "name": "Dia", "walk": "C. Virgen de la Palma 8, in La Vina", "hours": "Mon-Sat daytime", "map": "https://www.google.com/maps/search/?api=1&query=Dia+Calle+Virgen+de+la+Palma+Cadiz" },
+        { "name": "Mercado Central de Abastos", "walk": "~10 min", "hours": "Mon-Sat mornings; fish hall is a free aquarium", "map": "https://www.google.com/maps/search/?api=1&query=Mercado+Central+de+Abastos+Cadiz" }
+      ],
+      "transport": [
+        { "name": "Cadiz station", "type": "Train", "walk": "~15 min across old town", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Cadiz" }
+      ],
+      "veg": [
+        { "name": "Freiduria Las Flores", "walk": "~5 min", "note": "Fried fish cones; veg option = fried eggplant + tortillitas sin camarones on request", "map": "https://www.google.com/maps/search/?api=1&query=Freiduria+Las+Flores+Cadiz" }
+      ]
+    },
+    {
+      "city": "Seville",
+      "name": "TBD - shortlist: Las Casas de la Juderia (rooftop pool) / Hotel Becquer (plunge pool) / Casa Alhaja by Shiadu (pool)",
+      "address": "TBD (base: Arenal / Santa Cruz edge - POOL mandatory)",
+      "checkIn": "2027-05-17 15:00",
+      "checkOut": "2027-05-20 11:00",
+      "bookingRef": "TBD",
+      "map": "https://www.google.com/maps/search/?api=1&query=El+Arenal+Sevilla",
+      "supermarkets": [
+        { "name": "Carrefour Express", "walk": "C. Harinas 7, Arenal", "hours": "Daily 09:30-22:30", "map": "https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Calle+Harinas+Sevilla" },
+        { "name": "Supermercados MAS", "walk": "C. del Rosario 4, Santa Cruz side", "hours": "Mon-Sat", "map": "https://www.google.com/maps/search/?api=1&query=Supermercados+MAS+Calle+Rosario+Sevilla" }
+      ],
+      "transport": [
+        { "name": "Santa Justa station", "type": "Train", "walk": "Taxi ~10 min", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+Santa+Justa+Sevilla" }
+      ],
+      "veg": [
+        { "name": "Bar Alfalfa", "walk": "~10 min", "note": "Tomato-and-bread things, several veg tapas, tiny - go early", "map": "https://www.google.com/maps/search/?api=1&query=Bar+Alfalfa+Sevilla" }
+      ]
+    },
+    {
+      "city": "Granada",
+      "name": "TBD - shortlist: Bibo Suites Plaza Nueva (Airbnb) / ChezmoiHomes Plaza Nueva Penthouse (Airbnb) / Hotel Casa 1800. Wildcard: Parador de Granada inside the Alhambra (~€380-560, books 8-12mo out)",
+      "address": "TBD (base: Plaza Nueva / Realejo, flat-ish)",
+      "checkIn": "2027-05-20 15:00",
+      "checkOut": "2027-05-22 10:00",
+      "bookingRef": "TBD",
+      "map": "https://www.google.com/maps/search/?api=1&query=Plaza+Nueva+Granada",
+      "supermarkets": [
+        { "name": "Carrefour Express", "walk": "Plaza Nueva 2 - on the square", "hours": "Daily", "map": "https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Plaza+Nueva+Granada" }
+      ],
+      "transport": [
+        { "name": "C30/C32 Alhambra minibus", "type": "Bus", "walk": "From Plaza Isabel la Catolica, 100 m; every 10-12 min, €1.60", "map": "https://www.google.com/maps/search/?api=1&query=Plaza+Isabel+la+Catolica+Granada" }
+      ],
+      "veg": [
+        { "name": "Calle Calderia Nueva tea houses", "walk": "~3 min", "note": "Moorish tea-and-sweets lane, lots of veg; free tapa with drinks citywide", "map": "https://www.google.com/maps/search/?api=1&query=Calle+Calderia+Nueva+Granada" }
+      ]
+    },
+    {
+      "city": "Valencia",
+      "name": "TBD - shortlist: Apartment Ruzafa Market I (9.3) / Apartamento Ruzafa Centro II / splurge: Las Arenas Balneario beachfront resort",
+      "address": "TBD (base: Ruzafa / Turia edge)",
+      "checkIn": "2027-05-22 15:00",
+      "checkOut": "2027-05-25 11:00",
+      "bookingRef": "TBD",
+      "map": "https://www.google.com/maps/search/?api=1&query=Ruzafa+Valencia",
+      "supermarkets": [
+        { "name": "Mercadona", "walk": "C. Sueca 56, in Ruzafa", "hours": "Mon-Sat 09:00-21:30", "map": "https://www.google.com/maps/search/?api=1&query=Mercadona+Calle+Sueca+Valencia" },
+        { "name": "Consum", "walk": "C. Sueca 34", "hours": "Mon-Sat", "map": "https://www.google.com/maps/search/?api=1&query=Consum+Calle+Sueca+Valencia" }
+      ],
+      "transport": [
+        { "name": "Metrovalencia", "type": "Metro", "walk": "Under-10s ride free with a ticketed adult", "map": "https://www.google.com/maps/search/?api=1&query=Metrovalencia+Xativa+station" }
+      ],
+      "veg": [
+        { "name": "Central Bar by Ricard Camarena (Mercado Central)", "walk": "Old town, 20 min or metro", "note": "Counter breakfast; veg bocadillos and tortilla", "map": "https://www.google.com/maps/search/?api=1&query=Central+Bar+Mercado+Central+Valencia" }
+      ]
+    },
+    {
+      "city": "Barcelona",
+      "name": "TBD - shortlist: H10 Casa Mimosa (pool, by La Pedrera) / Eric Vokel Sagrada Familia Suites / Aspasios Paseo de Gracia Apartments",
+      "address": "TBD (base: Eixample / Passeig de Gracia)",
+      "checkIn": "2027-05-25 15:00",
+      "checkOut": "2027-05-27 11:00",
+      "bookingRef": "TBD",
+      "map": "https://www.google.com/maps/search/?api=1&query=Passeig+de+Gracia+Barcelona",
+      "supermarkets": [
+        { "name": "Carrefour Express", "walk": "C. Bailen 33 - open Sundays", "hours": "Mon-Sat 08:30-22:30, Sun open", "map": "https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Carrer+de+Bailen+Barcelona" },
+        { "name": "Mercadona", "walk": "C. Industria 127", "hours": "Mon-Sat", "map": "https://www.google.com/maps/search/?api=1&query=Mercadona+Carrer+Industria+Barcelona" }
+      ],
+      "transport": [
+        { "name": "Aerobus to BCN airport", "type": "Bus", "walk": "From Pl. Catalunya; €7.45, every 5-10 min, under-4 free", "map": "https://www.google.com/maps/search/?api=1&query=Aerobus+Placa+Catalunya+Barcelona" }
+      ],
+      "veg": [
+        { "name": "El Nacional", "walk": "On Pg. de Gracia", "note": "Four restaurants under one modernista roof; easy veg/egg picks for everyone", "map": "https://www.google.com/maps/search/?api=1&query=El+Nacional+Barcelona" }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-05-12", "label": "Wed, May 12", "city": "Madrid", "title": "Arrive Madrid", "weather": "13-24°C, sunny spells",
+      "activities": [
+        { "time": "11:00", "name": "Land MAD, taxi to base, check in", "detail": "Taxi flat rate ~€33 to centre. Nap the kid if the overnight flight wrecked him - today has no schedule.", "cat": "Travel", "cost": "~€33", "map": "https://www.google.com/maps/search/?api=1&query=Adolfo+Suarez+Madrid+Barajas+Airport" },
+        { "time": "14:00", "name": "Lunch - Lateral (Santa Ana)", "detail": "Polished tapas with veg/egg options (tortilla, croquetas de setas, padron peppers). High chairs, no fuss.", "cat": "Food", "cost": "~€45", "map": "https://www.google.com/maps/search/?api=1&query=Lateral+Plaza+Santa+Ana+Madrid" },
+        { "time": "17:00", "name": "El Retiro - playgrounds and peacocks", "detail": "Crystal Palace peacocks, big playgrounds, lawns. NOTE: the boating lake is scheduled to be drained for 2027 works - rowboats moved to Casa de Campo tomorrow.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Parque+del+Retiro+Madrid" },
+        { "time": "20:00", "name": "Churros at San Gines", "detail": "Open since 1894, churros con chocolate for dinner-adjacent rebellion. Eggetarian-safe by definition.", "cat": "Food/Kid", "cost": "~€15", "map": "https://www.google.com/maps/search/?api=1&query=Chocolateria+San+Gines+Madrid" }
+      ]
+    },
+    {
+      "date": "2027-05-13", "label": "Thu, May 13", "city": "Madrid", "title": "Toledo (day trip)", "weather": "13-25°C, sunny",
+      "activities": [
+        { "time": "09:30", "name": "Avant train to Toledo (33 min)", "detail": "From Atocha, reserved seats, book ~2 months out (~€11-16 each way). Iryo/Ouigo do NOT serve Toledo.", "cat": "Travel", "cost": "~€70", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Toledo" },
+        { "time": "10:30", "name": "Toledo old town by escalator", "detail": "Ride the hillside escalators up (genuinely fun), sword-shop windows (Toledo steel - let him pick a small wooden one), gorge views from the Alcazar terraces without entering anything.", "cat": "Culture/Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Escaleras+mecanicas+Toledo" },
+        { "time": "13:00", "name": "Lunch + marzipan at Santo Tome", "detail": "Toledo's convent marzipan since 1856. Terrace lunch nearby - tortilla and salmorejo are the veg defaults.", "cat": "Food", "cost": "~€40", "map": "https://www.google.com/maps/search/?api=1&query=Santo+Tome+marzipan+Toledo" },
+        { "time": "16:00", "name": "Train back + Casa de Campo lake rowboat", "detail": "Metro to Lago. Rowboats on the big lake with Palacio Real views - the Retiro-rowboat replacement while that lake is under works.", "cat": "Kid", "cost": "~€10", "map": "https://www.google.com/maps/search/?api=1&query=Lago+Casa+de+Campo+Madrid" },
+        { "time": "20:00", "name": "Dinner - Mercado de San Miguel (early)", "detail": "Go at opening-of-evening before the crush; graze stalls, tortilla and cheese for the eggetarians.", "cat": "Food", "cost": "~€45", "map": "https://www.google.com/maps/search/?api=1&query=Mercado+de+San+Miguel+Madrid" }
+      ]
+    },
+    {
+      "date": "2027-05-14", "label": "Fri, May 14", "city": "Cadiz", "title": "Madrid → Cadiz, first swim", "weather": "17-24°C, sunny, Atlantic breeze",
+      "activities": [
+        { "time": "09:35", "name": "Alvia direct Madrid → Cadiz (~4h)", "detail": "Few direct departures daily - book the morning one at T-2-3 months. Table seats, picnic from Carrefour, one snack at the Despenaperros pass, one after Cordoba.", "cat": "Travel", "cost": "~€150", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Atocha+Madrid" },
+        { "time": "14:00", "name": "Check in, unpack once", "detail": "Home for 3 nights. Station is inside the old town - 15 min walk or short taxi.", "cat": "Hotel", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=Playa+La+Caleta+Cadiz" },
+        { "time": "16:30", "name": "La Caleta beach", "detail": "Calm shallow cove framed by two forts, Blue Flag. The 5pm Atlantic light is the daily show. Sandcastle hours; adults alternate swims.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Playa+La+Caleta+Cadiz" },
+        { "time": "20:30", "name": "Dinner - Casa Manteca (La Vina)", "detail": "The barrio institution; waxed-paper plates. Veg/egg picks: payoyo cheese, pimientos, tortilla. Kids are furniture here.", "cat": "Food", "cost": "~€35", "map": "https://www.google.com/maps/search/?api=1&query=Taberna+Casa+Manteca+Cadiz" }
+      ]
+    },
+    {
+      "date": "2027-05-15", "label": "Sat, May 15", "city": "Cadiz", "title": "The full Cadiz loop (Spain Revealed route)", "weather": "17-24°C, sunny",
+      "activities": [
+        { "time": "09:00", "name": "Breakfast - Plaza San Juan de Dios", "detail": "Churros + mollete toast on the palm square by city hall.", "cat": "Food", "cost": "~€15", "map": "https://www.google.com/maps/search/?api=1&query=Plaza+San+Juan+de+Dios+Cadiz" },
+        { "time": "09:45", "name": "El Populo + Roman Theatre (free)", "detail": "Oldest quarter, 13th-century arches, lanes to run. The under-seat Roman tunnel is the kid moment.", "cat": "Culture/Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Teatro+Romano+de+Cadiz" },
+        { "time": "11:15", "name": "Torre Tavira camera obscura", "detail": "10-min live projection of the whole city onto a dish in a dark room - magic trick + spy device. Sessions every 30 min; book on arrival or torretavira.com.", "cat": "Kid", "cost": "~€21", "map": "https://www.google.com/maps/search/?api=1&query=Torre+Tavira+Cadiz" },
+        { "time": "12:15", "name": "Mercado Central - the free aquarium", "detail": "Saturday fish hall at full roar: tuna bigger than him, spider crabs, eels. Fruit for the walk.", "cat": "Kid/Food", "cost": "~€10", "map": "https://www.google.com/maps/search/?api=1&query=Mercado+Central+de+Abastos+Cadiz" },
+        { "time": "13:30", "name": "Lunch - El Faro de Cadiz (book)", "detail": "The city's famous kitchen. Veg/egg: tortillitas can be made plain, plus revuelto and salads; adults try the Atlantic catch.", "cat": "Food", "cost": "~€70", "map": "https://www.google.com/maps/search/?api=1&query=El+Faro+de+Cadiz" },
+        { "time": "15:00", "name": "Siesta / pool", "detail": "Non-negotiable. One adult naps with him, the other gets a solo rampart walk.", "cat": "Leisure", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=Parador+de+Cadiz" },
+        { "time": "17:00", "name": "Alameda Apodaca + Parque Genoves", "detail": "Giant walk-in ficus roots, then the waterfall grotto, duck pond and playground.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Parque+Genoves+Cadiz" },
+        { "time": "18:30", "name": "Santa Catalina castle + Caleta golden hour", "detail": "Free star-fort with ramparts to patrol (this is the OPEN fort; San Sebastian's interior is shut). Last-light splash below.", "cat": "Culture/Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Castillo+de+Santa+Catalina+Cadiz" },
+        { "time": "20:30", "name": "Freiduria cones on the plaza", "detail": "Paper-cone dinner, La Vina style. Fried eggplant + tortilla for the veg side.", "cat": "Food", "cost": "~€25", "map": "https://www.google.com/maps/search/?api=1&query=Freiduria+Las+Flores+Cadiz" }
+      ]
+    },
+    {
+      "date": "2027-05-16", "label": "Sun, May 16", "city": "Cadiz", "title": "Tarifa whale boat (plan A) / Victoria beach (plan B)", "weather": "17-24°C - GO/NO-GO on Strait wind, checked Sat 21:00",
+      "activities": [
+        { "time": "07:45", "name": "Comes bus Cadiz → Tarifa (1h40)", "detail": "tgcomes.es, ~€15 each way, buy the day before. Bakery breakfast on the bus. PLAN B if windy: sleep in, Playa de la Victoria all day.", "cat": "Travel", "cost": "~€70", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Autobuses+Cadiz" },
+        { "time": "10:00", "name": "FIRMM intro talk (arrive 1h early)", "detail": "30-min marine-biologist briefing pitched kid-friendly; office inside Tarifa harbour. Booked 2-3 days ahead: +34 956 627008.", "cat": "Kid", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=FIRMM+Tarifa" },
+        { "time": "11:00", "name": "Whale and dolphin boat, 2h in the Strait", "detail": "Pilot whales + dolphins near-guaranteed in May; Africa 14 km across. €50 adult / €15 child 1-5. Windbreakers mandatory; seasickness strips if prone.", "cat": "Kid", "cost": "~€115", "map": "https://www.google.com/maps/search/?api=1&query=Puerto+de+Tarifa" },
+        { "time": "13:30", "name": "Lunch in Tarifa old town", "detail": "Calle Sancho IV El Bravo. Almadraba tuna country for adults; tortilla and gazpacho cover the veg side.", "cat": "Food", "cost": "~€45", "map": "https://www.google.com/maps/search/?api=1&query=Calle+Sancho+IV+El+Bravo+Tarifa" },
+        { "time": "16:00", "name": "Bus back, collapse clause active", "detail": "Home ~18:00. Evening = Caleta amble or nothing. Dinner near base.", "cat": "Travel", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=Playa+La+Caleta+Cadiz" }
+      ]
+    },
+    {
+      "date": "2027-05-17", "label": "Mon, May 17", "city": "Seville", "title": "Causeway morning, Cadiz → Seville", "weather": "Cadiz 17-24°C; Seville 16-31°C",
+      "activities": [
+        { "time": "09:00", "name": "Paseo Fernando Quinones causeway walk", "detail": "Out over the sea toward San Sebastian fort (interior shut - the walk IS the sight). Crab-spotting on the rocks. 45 min out and back.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Paseo+Fernando+Quinones+Cadiz" },
+        { "time": "12:30", "name": "Train Cadiz → Seville (1h30)", "detail": "~13 daily, from €3 booked ahead. Jerez slides past the window - you are back there tomorrow for the horses.", "cat": "Travel", "cost": "~€30", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Cadiz" },
+        { "time": "14:30", "name": "Check in + POOL", "detail": "It is 30°C+. The afternoon IS the pool. Seville days restart at 17:00 in May.", "cat": "Hotel", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=El+Arenal+Sevilla" },
+        { "time": "18:00", "name": "Plaza de Espana rowboat at golden hour", "detail": "€6/35 min on the moat canal, cash + ID. Then tiles, bridges, horse carriages - Spain's most theatrical square as a playground.", "cat": "Kid", "cost": "~€10", "map": "https://www.google.com/maps/search/?api=1&query=Plaza+de+Espana+Sevilla" },
+        { "time": "20:30", "name": "Standing tapas - Bodega Santa Cruz Las Columnas", "detail": "Chalk-tally bar. Veg/egg montaditos (tortilla, cheese, pisto) for all three.", "cat": "Food", "cost": "~€30", "map": "https://www.google.com/maps/search/?api=1&query=Bodega+Santa+Cruz+Las+Columnas+Sevilla" }
+      ]
+    },
+    {
+      "date": "2027-05-18", "label": "Tue, May 18", "city": "Seville", "title": "Jerez (day trip) - the dancing horses", "weather": "16-31°C, sunny",
+      "activities": [
+        { "time": "10:00", "name": "Train Seville → Jerez (~1h)", "detail": "The show runs Tue/Thu at 12:00 - today is the Tuesday. Book zone seats ahead on realescuela.org.", "cat": "Travel", "cost": "~€40", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+de+Jerez+de+la+Frontera" },
+        { "time": "12:00", "name": "How the Andalusian Horses Dance (90 min)", "detail": "Royal Andalusian School of Equestrian Art. Adult €25-50 by zone, child 4-13 €16-21. For an animal kid this is a core memory.", "cat": "Kid", "cost": "~€90", "map": "https://www.google.com/maps/search/?api=1&query=Real+Escuela+Andaluza+del+Arte+Ecuestre+Jerez" },
+        { "time": "14:00", "name": "Lunch + a sherry for the adults", "detail": "One adult sneaks a bodega tasting (Tio Pepe or Fundador nearby) while the other does stroller-nap duty in the plaza.", "cat": "Food/Wine", "cost": "~€60", "map": "https://www.google.com/maps/search/?api=1&query=Bodegas+Gonzalez+Byass+Tio+Pepe+Jerez" },
+        { "time": "16:30", "name": "Train back to Seville, pool evening", "detail": "Home by 18:00. Ice cream at Heladeria Rayas - the city institution.", "cat": "Travel", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=Heladeria+Rayas+Sevilla" }
+      ]
+    },
+    {
+      "date": "2027-05-19", "label": "Wed, May 19", "city": "Seville", "title": "Alcazar gardens, river cruise, flamenco", "weather": "16-31°C, sunny",
+      "activities": [
+        { "time": "09:30", "name": "Real Alcazar at opening - gardens first", "detail": "Played as a garden visit: peacocks, fountains, hedge maze. 90 min and out before heat. ~€15.50 adult, kids free but need their own reserved ticket - alcazarsevilla.org ONLY (old sacatuentrada link is dead).", "cat": "Culture/Kid", "cost": "~€31", "map": "https://www.google.com/maps/search/?api=1&query=Real+Alcazar+de+Sevilla" },
+        { "time": "12:30", "name": "Lunch - El Rinconcillo (est. 1670)", "detail": "Spain's oldest tavern; go at 13:00 opening with a kid. Espinacas con garbanzos (veg classic) + tortilla.", "cat": "Food", "cost": "~€40", "map": "https://www.google.com/maps/search/?api=1&query=El+Rinconcillo+Sevilla" },
+        { "time": "14:00", "name": "Siesta / pool", "detail": "The daily reset.", "cat": "Leisure", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=El+Arenal+Sevilla" },
+        { "time": "17:00", "name": "Guadalquivir river cruise (1h)", "detail": "Cruceros Torre del Oro, hourly. ~€20 adult, age 0-5 FREE. Any kid, any boat.", "cat": "Kid", "cost": "~€40", "map": "https://www.google.com/maps/search/?api=1&query=Cruceros+Torre+del+Oro+Sevilla" },
+        { "time": "19:00", "name": "Flamenco - Museo del Baile Flamenco", "detail": "Children welcome with an adult, under-6 free (La Casa del Flamenco does NOT admit under-6s - verified). Email ahead to confirm seating the 5yo. The stamping transfixes kids.", "cat": "Culture/Kid", "cost": "~€55", "map": "https://www.google.com/maps/search/?api=1&query=Museo+del+Baile+Flamenco+Sevilla" }
+      ]
+    },
+    {
+      "date": "2027-05-20", "label": "Thu, May 20", "city": "Granada", "title": "Maria Luisa morning (or Cordoba spoke), → Granada", "weather": "Seville 16-31°C; Granada 12-27°C",
+      "activities": [
+        { "time": "09:30", "name": "Maria Luisa park family quadricycle", "detail": "4-seater pedal carriage ~€15/hr beside Plaza de Espana; ponds, doves, playgrounds. ALTERNATIVE if energy is high: the Cordoba half-day spoke (7:30 AVE, free Mezquita hour 08:30-09:30, Flower Alley, Roman Bridge, back 13:30).", "cat": "Kid", "cost": "~€15", "map": "https://www.google.com/maps/search/?api=1&query=Parque+de+Maria+Luisa+Sevilla" },
+        { "time": "12:00", "name": "Lunch in Triana + azulejo browse", "detail": "Mercado de Triana stalls; Ceramica Triana for tiles. ESCAPE VALVE: this is the keep-or-drop-Granada decision point - bookings refundable till today.", "cat": "Food/Shopping", "cost": "~€40", "map": "https://www.google.com/maps/search/?api=1&query=Mercado+de+Triana+Sevilla" },
+        { "time": "15:00", "name": "Direct train Seville → Granada (2h35)", "detail": "~3 daily Avant/AVE via Antequera. Book ahead.", "cat": "Travel", "cost": "~€90", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+Santa+Justa+Sevilla" },
+        { "time": "18:30", "name": "Calderia Nueva tea street", "detail": "The Moorish tea-shop lane - lanterns, sweets, a kid-sized souk. Dinner on the free-tapa circuit: Bodegas Castaneda.", "cat": "Food/Kid", "cost": "~€35", "map": "https://www.google.com/maps/search/?api=1&query=Calle+Calderia+Nueva+Granada" }
+      ]
+    },
+    {
+      "date": "2027-05-21", "label": "Fri, May 21", "city": "Granada", "title": "Generalife gardens + science park + sunset mirador", "weather": "12-27°C, sunny",
+      "activities": [
+        { "time": "09:00", "name": "Alhambra: Gardens-Generalife-Alcazaba ticket", "detail": "The ticket that SKIPS the Nasrid Palaces queue-shuffle: €10.61 adult, under-12 FREE but needs its own named ticket. tickets.alhambra-patronato.es only; May sells out 1-2 months ahead. Fountains, water staircases, Alcazaba ramparts (a real fort). C30/C32 minibus up from Plaza Isabel la Catolica.", "cat": "Culture/Kid", "cost": "~€22", "map": "https://www.google.com/maps/search/?api=1&query=Generalife+Granada" },
+        { "time": "13:00", "name": "Lunch - Los Diamantes (free tapa chaos)", "detail": "Fried-everything institution; veg side = berenjenas con miel (eggplant with cane honey) and tortilla.", "cat": "Food", "cost": "~€30", "map": "https://www.google.com/maps/search/?api=1&query=Los+Diamantes+Granada" },
+        { "time": "15:00", "name": "Parque de las Ciencias", "detail": "Andalusia's big hands-on science park: butterfly house, raptor flight demos 2x daily, water-play halls. €10 adult, +BioDomo combo €17. Closed Mondays - today is Friday by design.", "cat": "Kid", "cost": "~€30", "map": "https://www.google.com/maps/search/?api=1&query=Parque+de+las+Ciencias+Granada" },
+        { "time": "19:30", "name": "Mirador de San Nicolas sunset", "detail": "THE Alhambra-against-Sierra-Nevada postcard. C32 minibus up, not the climb. Ice cream at Los Italianos after (order the cassata cone).", "cat": "Culture", "cost": "~€10", "map": "https://www.google.com/maps/search/?api=1&query=Mirador+de+San+Nicolas+Granada" }
+      ]
+    },
+    {
+      "date": "2027-05-22", "label": "Sat, May 22", "city": "Valencia", "title": "Fly Granada → Valencia (1h05), Turia evening", "weather": "Granada 12-27°C; Valencia 16-25°C",
+      "activities": [
+        { "time": "09:30", "name": "Alcaiceria bazaar browse + pack", "detail": "The old silk-market lanes: lanterns, inlaid taracea boxes, pocket-money trinket for him.", "cat": "Shopping", "cost": "~€25", "map": "https://www.google.com/maps/search/?api=1&query=Alcaiceria+Granada" },
+        { "time": "12:30", "name": "Vueling GRX → VLC (1h05)", "detail": "NEW route from Mar 2027, Sat rotation - book when schedule loads; keep Renfe-via-Madrid (~5.5h) as named fallback. Taxi to GRX ~20 min.", "cat": "Travel", "cost": "~€120", "map": "https://www.google.com/maps/search/?api=1&query=Aeropuerto+de+Granada+GRX" },
+        { "time": "16:00", "name": "Turia riverbed + Gulliver park", "detail": "9 km park in a drained riverbed. Gulliver = a giant climbable Gulliver, kids as Lilliputians, free. Reopened Oct 2026 but closes episodically - re-check the week before.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Parque+Gulliver+Valencia" },
+        { "time": "20:00", "name": "Dinner in Ruzafa", "detail": "The cafe barrio. Veg-friendly all over; horchata nightcap.", "cat": "Food", "cost": "~€45", "map": "https://www.google.com/maps/search/?api=1&query=Ruzafa+Valencia" }
+      ]
+    },
+    {
+      "date": "2027-05-23", "label": "Sun, May 23", "city": "Valencia", "title": "Oceanografic - the crown jewel day", "weather": "16-25°C, sunny",
+      "activities": [
+        { "time": "10:00", "name": "Oceanografic (full day)", "detail": "Europe's largest aquarium: belugas, shark tunnel, penguins. Dolphin presentations INCLUDED in general admission (~4-5 daily - check times at the gate, plan around one). Adult ~€36-42, child 4-12 ~€27-31, timed entry on oceanografic.org.", "cat": "Kid", "cost": "~€105", "map": "https://www.google.com/maps/search/?api=1&query=Oceanografic+Valencia" },
+        { "time": "13:30", "name": "Lunch inside / picnic by the pools", "detail": "The City of Arts' shallow turquoise pools and white shells are the playground around the aquarium.", "cat": "Food", "cost": "~€40", "map": "https://www.google.com/maps/search/?api=1&query=Ciudad+de+las+Artes+y+las+Ciencias+Valencia" },
+        { "time": "17:30", "name": "Hemisferic IMAX dome (optional closer)", "detail": "+~€2 as a combo ticket; a sit-down end to a big day.", "cat": "Kid", "cost": "~€20", "map": "https://www.google.com/maps/search/?api=1&query=Hemisferic+Valencia" },
+        { "time": "20:30", "name": "Dinner - Ruzafa", "detail": "Second lap of the barrio; adults trade off a vermut.", "cat": "Food", "cost": "~€45", "map": "https://www.google.com/maps/search/?api=1&query=Ruzafa+Valencia" }
+      ]
+    },
+    {
+      "date": "2027-05-24", "label": "Mon, May 24", "city": "Valencia", "title": "Bioparc, beach paella, Albufera sunset boat", "weather": "16-25°C, sunny",
+      "activities": [
+        { "time": "10:00", "name": "Bioparc Valencia", "detail": "No-visible-cages immersion zoo - lemurs cross your path, gorillas behind waterfalls. ~3h. Adult ~€29.50, child 4-12 ~€23.50. bioparcvalencia.es.", "cat": "Kid", "cost": "~€83", "map": "https://www.google.com/maps/search/?api=1&query=Bioparc+Valencia" },
+        { "time": "14:00", "name": "Beach paella - Casa Carmela (book)", "detail": "Wood-fired since 1922, by Malvarrosa beach. Order the paella de verduras (vegetable) alongside the classic. Lunch only - locals' rule.", "cat": "Food", "cost": "~€75", "map": "https://www.google.com/maps/search/?api=1&query=Casa+Carmela+Valencia" },
+        { "time": "15:30", "name": "Malvarrosa sand hour", "detail": "Digestion = sandcastles. Tram back when done.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Playa+de+la+Malvarrosa+Valencia" },
+        { "time": "19:00", "name": "Albufera lagoon sunset boat", "detail": "Taxi ~30 min to El Palmar; flat-bottomed boats mostly walk-up (€7 adult/€4 child sunset, 40-45 min). Herons, rice paddies, the trip's quiet high point. Bookable: paseosenbarcaelbesso.es.", "cat": "Kid/Leisure", "cost": "~€18", "map": "https://www.google.com/maps/search/?api=1&query=Embarcadero+El+Palmar+Albufera" }
+      ]
+    },
+    {
+      "date": "2027-05-25", "label": "Tue, May 25", "city": "Barcelona", "title": "Turia bikes, horchata, Euromed → Barcelona", "weather": "Valencia 16-25°C; Barcelona 15-23°C",
+      "activities": [
+        { "time": "09:30", "name": "Turia bikes with kid seat", "detail": "TuriaBike (turiabike.com) or Valencia Bike Rent (kid seat €3). One long lazy riverbed lap.", "cat": "Kid/Leisure", "cost": "~€25", "map": "https://www.google.com/maps/search/?api=1&query=Jardin+del+Turia+Valencia" },
+        { "time": "12:00", "name": "Horchata + fartons send-off", "detail": "Horchateria Santa Catalina, the old-town ritual. Then Mercado Central for the train picnic.", "cat": "Food", "cost": "~€20", "map": "https://www.google.com/maps/search/?api=1&query=Horchateria+Santa+Catalina+Valencia" },
+        { "time": "14:30", "name": "Renfe Euromed Valencia → Barcelona (~3h)", "detail": "Coastal line, from ~€4-28 booked ahead. (Iryo/Ouigo are cheaper but ~4h30 inland - wrong with a 5yo.)", "cat": "Travel", "cost": "~€75", "map": "https://www.google.com/maps/search/?api=1&query=Estacion+Joaquin+Sorolla+Valencia" },
+        { "time": "19:00", "name": "Casa Batllo dragon roof at dusk", "detail": "Walk Passeig de Gracia past the lit-up dragon house - free from the pavement, and that is enough at this age.", "cat": "Culture/Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Casa+Batllo+Barcelona" },
+        { "time": "20:00", "name": "Dinner - El Nacional", "detail": "Four restaurants under one modernista roof - everyone wins, veg/egg covered.", "cat": "Food", "cost": "~€60", "map": "https://www.google.com/maps/search/?api=1&query=El+Nacional+Barcelona" }
+      ]
+    },
+    {
+      "date": "2027-05-26", "label": "Wed, May 26", "city": "Barcelona", "title": "Park Guell, Barceloneta, nose-shaped popsicle", "weather": "15-23°C, sunny spells",
+      "activities": [
+        { "time": "09:00", "name": "Park Guell - first slot", "detail": "Mosaic dragon, gingerbread houses, city views. Online-only timed entry (€18 adult, under-7 FREE but still needs a ticket) - parkguell.barcelona. (Tibidabo is weekends-only in May - lost to the calendar; returns if dates shift.)", "cat": "Culture/Kid", "cost": "~€36", "map": "https://www.google.com/maps/search/?api=1&query=Park+Guell+Barcelona" },
+        { "time": "12:45", "name": "Lunch - Ciudad Condal at opening", "detail": "Go at 12:45 sharp to beat the queue. Tortilla, pan con tomate, padron peppers - the eggetarian holy trinity.", "cat": "Food", "cost": "~€55", "map": "https://www.google.com/maps/search/?api=1&query=Ciudad+Condal+Barcelona" },
+        { "time": "15:00", "name": "Bogatell beach afternoon", "detail": "Quieter sand than Barceloneta, same sea. Sagrada Familia drive-by en route if curiosity demands (exterior is enough; interior €26, under-11 free).", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Platja+del+Bogatell+Barcelona" },
+        { "time": "18:30", "name": "Gelato - Rocambolesc", "detail": "The Roca brothers' playful ice-cream bar; the nose-shaped popsicle will be discussed for years.", "cat": "Food/Kid", "cost": "~€15", "map": "https://www.google.com/maps/search/?api=1&query=Rocambolesc+Barcelona" },
+        { "time": "21:00", "name": "Font Magica (if Thu-Sat schedule aligns)", "detail": "Running again post-drought with LED refit; shows were Thu-Sat 21:00 in late 2026 - check the 2027 schedule. Tonight is Wednesday: verify or save for a future trip.", "cat": "Kid", "cost": "Free", "map": "https://www.google.com/maps/search/?api=1&query=Font+Magica+de+Montjuic+Barcelona" }
+      ]
+    },
+    {
+      "date": "2027-05-27", "label": "Thu, May 27", "city": "Barcelona", "title": "Fly home BCN → BLR", "weather": "15-23°C",
+      "activities": [
+        { "time": "09:00", "name": "Last Eixample pastry + pack", "detail": "Croissant run; Casa Gispert (1851 nut roasters, El Born) yesterday's buys double as gifts.", "cat": "Food", "cost": "~€15", "map": "https://www.google.com/maps/search/?api=1&query=Casa+Gispert+Barcelona" },
+        { "time": "12:00", "name": "Aerobus to BCN", "detail": "€7.45 single from Pl. Catalunya, every 5-10 min, 25-35 min ride, under-4 free. Taxi ~€35-40 if the morning says so.", "cat": "Travel", "cost": "~€15", "map": "https://www.google.com/maps/search/?api=1&query=Aerobus+Placa+Catalunya+Barcelona" },
+        { "time": "16:00", "name": "BCN → BLR via Gulf hub", "detail": "Evening departure, overnight home. PNR: TBD.", "cat": "Travel", "cost": "—", "map": "https://www.google.com/maps/search/?api=1&query=Barcelona+El+Prat+Airport" }
+      ]
+    }
+  ],
+  "weather": [
+    { "city": "Madrid", "dates": "May 12-14", "temp": "13-26°C", "cond": "Sunny spells, occasional shower.", "wear": "Layers; light jacket for evenings.", "tip": "May 18 is Museum Day - Prado free all day if an adult sneaks off." },
+    { "city": "Cadiz", "dates": "May 14-17", "temp": "17-24°C", "cond": "Sunny with steady Atlantic breeze.", "wear": "Swimwear, windbreaker for the boat, sun hats.", "tip": "The Levante wind can cancel Tarifa boats - check windguru Saturday night." },
+    { "city": "Seville", "dates": "May 17-20", "temp": "16-31°C", "cond": "Hot and dry by afternoon.", "wear": "Lightest clothes, real sun hats, refillable bottles.", "tip": "Do nothing 14:00-17:00. The pool is not a luxury, it is the schedule." },
+    { "city": "Granada", "dates": "May 20-22", "temp": "12-27°C", "cond": "Sunny days, cool evenings (altitude 740m).", "wear": "Add a warm layer for the sunset mirador.", "tip": "Carry the Alhambra tickets (with the kid's named free ticket) as PDFs offline." },
+    { "city": "Valencia", "dates": "May 22-25", "temp": "16-25°C", "cond": "Mediterranean mild, sea ~19-20°C.", "wear": "Swimwear, light layers for the lagoon boat at sunset.", "tip": "Under-10s ride the metro free with a ticketed adult." },
+    { "city": "Barcelona", "dates": "May 25-27", "temp": "15-23°C", "cond": "Mild, breezier than Valencia.", "wear": "Light jacket evenings.", "tip": "Book Park Guell's first slot - it sells out and mornings are cooler." }
+  ],
+  "dishes": [
+    { "name": "Tortilla de patatas", "region": "Everywhere", "desc": "The potato-egg omelette; jugosa (runny) in the good bars.", "where": "Casa Dani (Madrid), any good bar", "rating": 5, "veg": true },
+    { "name": "Churros con chocolate", "region": "Madrid", "desc": "Fried dough + thick drinking chocolate. Breakfast or midnight.", "where": "San Gines (Madrid), Plaza Bib-Rambla (Granada)", "rating": 5, "veg": true },
+    { "name": "Berenjenas con miel", "region": "Andalusia", "desc": "Crisp fried eggplant with cane honey - the great Andalusian veg tapa.", "where": "Los Diamantes (Granada), most Seville bars", "rating": 5, "veg": true },
+    { "name": "Salmorejo", "region": "Cordoba/Seville", "desc": "Thick chilled tomato-bread cream topped with egg. Ask sin jamon.", "where": "Bar Alfalfa (Seville)", "rating": 4, "veg": true },
+    { "name": "Espinacas con garbanzos", "region": "Seville", "desc": "Moorish spinach-chickpea stew, fully veg, centuries old.", "where": "El Rinconcillo (Seville, est. 1670)", "rating": 4, "veg": true },
+    { "name": "Paella de verduras", "region": "Valencia", "desc": "Vegetable paella from the rice's homeland; lunch only, never dinner.", "where": "Casa Carmela (Valencia)", "rating": 5, "veg": true },
+    { "name": "Horchata + fartons", "region": "Valencia", "desc": "Iced tigernut milk with sugar-glazed dipping buns. The kid will ask daily.", "where": "Horchateria Santa Catalina (Valencia)", "rating": 4, "veg": true },
+    { "name": "Pan con tomate", "region": "Catalonia", "desc": "Tomato-rubbed bread with olive oil - Catalonia's default start.", "where": "Everywhere in Barcelona", "rating": 4, "veg": true },
+    { "name": "Tortillitas de camarones", "region": "Cadiz", "desc": "Lacy shrimp fritters - the city's iconic dish. Adults only (shrimp).", "where": "El Faro de Cadiz", "rating": 4, "veg": false },
+    { "name": "Crema catalana", "region": "Barcelona", "desc": "Burnt-sugar custard, the local creme brulee - egg-based, kid-approved.", "where": "Any Barcelona granja/cafe", "rating": 4, "veg": true }
+  ],
+  "drinks": [
+    { "city": "Madrid", "name": "Cana + vermut de grifo", "type": "Beer", "style": "Small cold draft; sweet vermouth on tap for the aperitivo hour.", "where": "Any bar; La Hora del Vermut (Mercado de la Paz)", "price": "€2-4" },
+    { "city": "Cadiz", "name": "Manzanilla", "type": "Wine", "style": "Bone-dry coastal sherry from Sanlucar; tastes of sea air.", "where": "Taberna La Manzanilla (Cadiz)", "price": "€2-3 a glass" },
+    { "city": "Seville", "name": "Tinto de verano", "type": "Wine", "style": "Red wine + lemon soda over ice - what locals actually drink in the heat.", "where": "Every terraza", "price": "€3-4" },
+    { "city": "Granada", "name": "Alhambra Reserva 1925", "type": "Beer", "style": "The local green-bottle lager, stronger and smoother than it looks.", "where": "Bodegas Castaneda - comes with a free tapa", "price": "€3" },
+    { "city": "Valencia", "name": "Agua de Valencia", "type": "Spirit", "style": "Cava + orange juice + gin/vodka. One jug between two adults, after kid bedtime.", "where": "Cafe de las Horas (Valencia)", "price": "€18-24 a jug" },
+    { "city": "Barcelona", "name": "Moritz / local craft", "type": "Beer", "style": "Barcelona's own lager; Fabrica Moritz brews on site.", "where": "Fabrica Moritz, Ronda Sant Antoni", "price": "€3-5" }
+  ],
+  "kids": [
+    { "day": "2", "city": "Madrid", "name": "Toledo escalators + Casa de Campo rowboat", "why": "Hillside escalator ride, sword shops, then rowing a boat", "dur": "Day", "cost": "~€15" },
+    { "day": "3", "city": "Cadiz", "name": "La Caleta first swim", "why": "Shallow cove between two forts, sandcastles till sunset", "dur": "3h", "cost": "Free" },
+    { "day": "4", "city": "Cadiz", "name": "Torre Tavira camera obscura", "why": "The whole city projected live in a dark room - a magic spy device", "dur": "45 min", "cost": "~€21" },
+    { "day": "5", "city": "Cadiz", "name": "Whale and dolphin boat (Tarifa)", "why": "Real pilot whales and dolphins, Africa visible across the water", "dur": "Half day", "cost": "€15 (child)" },
+    { "day": "7", "city": "Seville", "name": "Dancing horses of Jerez", "why": "90 minutes of horse ballet - a core memory for an animal kid", "dur": "Half day", "cost": "~€18 (child)" },
+    { "day": "8", "city": "Seville", "name": "Alcazar peacocks + river boat + flamenco", "why": "Peacocks roam free, then a real boat, then thunder-feet dancers", "dur": "Day", "cost": "Kid mostly free" },
+    { "day": "10", "city": "Granada", "name": "Science park raptor show + butterfly house", "why": "Hawks flying overhead twice a day, butterflies landing on you", "dur": "3h", "cost": "~€10" },
+    { "day": "12", "city": "Valencia", "name": "Oceanografic dolphins + shark tunnel", "why": "Europe's biggest aquarium - belugas, sharks overhead, dolphin show", "dur": "Full day", "cost": "~€27-31 (child)" },
+    { "day": "13", "city": "Valencia", "name": "Bioparc lemurs + Albufera sunset boat", "why": "Lemurs walk right past you; then a flat boat through the lagoon at sunset", "dur": "Day", "cost": "~€27 (child)" },
+    { "day": "14", "city": "Valencia", "name": "Gulliver park", "why": "Climb all over a giant tied-down Gulliver like a Lilliputian", "dur": "2h", "cost": "Free" },
+    { "day": "15", "city": "Barcelona", "name": "Park Guell dragon + Rocambolesc popsicle", "why": "Mosaic dragon fountain, gingerbread houses, nose-shaped ice cream", "dur": "Half day", "cost": "Free (under 7)" }
+  ],
+  "bookings": [
+    { "priority": "NOW", "item": "Flights BLR → MAD and BCN → BLR (open jaw)", "city": "Madrid/Barcelona", "when": "Now - tracker shows ~INR 31-33k each one-way", "cost": "~INR 1.3-2L total (3 pax)", "notes": "Price tracker running daily 09:30 with WhatsApp alerts. PNR: TBD." },
+    { "priority": "NOW", "item": "Parador de Cadiz (if chosen) + Seville pool hotel", "city": "Cadiz/Seville", "when": "Now - May compresses Andalusia inventory", "cost": "€105+/night (Parador)", "notes": "Parador free-cancel 72h. Seville: pool mandatory. Granada Parador (wildcard) books 8-12 months out." },
+    { "priority": "6 months", "item": "All other stays (Madrid, Granada, Valencia, Barcelona)", "city": "All", "when": "By Nov-Dec 2026 ideally; latest Feb 2027", "cost": "€120-250/night family rooms", "notes": "Shortlists with links in spain-final-plan.html. Keep Granada refundable (escape valve)." },
+    { "priority": "3 months", "item": "Alhambra Gardens-Generalife-Alcazaba tickets", "city": "Granada", "when": "Feb-Mar 2027 - May sells out 1-2 months ahead", "cost": "€10.61/adult, under-12 free (named ticket required)", "notes": "tickets.alhambra-patronato.es ONLY. Returns re-release nightly 00:01 CET." },
+    { "priority": "3 months", "item": "All trains: MAD-Cadiz Alvia, Cadiz-Seville, Seville-Granada, Toledo Avant, Euromed VLC-BCN", "city": "All", "when": "Feb-Mar 2027 when Renfe opens", "cost": "~€450 total family", "notes": "renfe.com. The MAD-Cadiz morning direct has few departures - book first." },
+    { "priority": "3 months", "item": "Vueling Granada → Valencia (Sat 22 May)", "city": "Granada", "when": "When May 2027 schedule loads (~Feb)", "cost": "~€120 family", "notes": "NEW route - confirm Sat rotation holds; fallback Renfe via Madrid." },
+    { "priority": "3 months", "item": "Jerez horse show (Tue 18 May, 12:00)", "city": "Seville", "when": "Feb-Mar 2027", "cost": "€25-50/adult, child €16-21", "notes": "realescuela.org. Tue/Thu only - the itinerary's Tuesday lock." },
+    { "priority": "1 month", "item": "Oceanografic + Bioparc + Park Guell + Alcazar timed tickets", "city": "Valencia/Barcelona/Seville", "when": "Apr 2027", "cost": "~€300 family total", "notes": "oceanografic.org, bioparcvalencia.es, parkguell.barcelona, alcazarsevilla.org (kids free but reserve)." },
+    { "priority": "1 month", "item": "FIRMM whale boat + Casa Carmela + El Faro + flamenco email", "city": "Cadiz/Valencia/Seville", "when": "2-3 days out (FIRMM, weather) / 1-2 weeks (restaurants)", "cost": "~€115 boat + meals", "notes": "FIRMM +34 956 627008. Email Museo del Baile Flamenco to confirm the 5yo. Check Gulliver open status week-of." }
+  ]
+}

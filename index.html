@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spain — May 2027</title>
+<style>
+:root { --bg:#fff; --surface:#f8f9fa; --text:#1a1a2e; --muted:#6b7280; --accent:#4f46e5; --accent-light:#eef2ff;
+  --border:#e5e7eb; --radius:12px; --font:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--font); background:var(--surface); color:var(--text); line-height:1.6; min-height:100vh; }
+.hero { text-align:center; padding:56px 20px 36px; background:var(--bg); border-bottom:1px solid var(--border); }
+.hero h1 { font-size:2rem; font-weight:700; margin-bottom:8px; }
+.hero p { color:var(--muted); font-size:0.95rem; max-width:560px; margin:0 auto; }
+.route { margin-top:16px; font-size:0.85rem; color:var(--accent); font-weight:600; letter-spacing:0.3px; }
+.container { max-width:680px; margin:0 auto; padding:28px 16px; }
+.tile { display:block; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 24px; margin-bottom:12px; text-decoration:none; color:var(--text);
+  box-shadow:0 1px 2px rgba(0,0,0,0.05); transition:box-shadow 0.2s, transform 0.1s; }
+.tile:hover { box-shadow:0 4px 12px rgba(0,0,0,0.08); transform:translateY(-1px); }
+.tile h2 { font-size:1.05rem; font-weight:600; margin-bottom:3px; }
+.tile p { font-size:0.85rem; color:var(--muted); }
+.tile .tag { display:inline-block; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.8px;
+  padding:2px 8px; border-radius:4px; font-weight:700; background:var(--accent-light); color:var(--accent); margin-bottom:8px; }
+.foot { text-align:center; color:var(--muted); font-size:0.75rem; padding:16px 0 40px; }
+@media (max-width:640px) { .hero h1 { font-size:1.5rem; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Spain — May 2027</h1>
+  <p>Two adults, one five-year-old, fifteen nights. The whole plan, ready to read on your phone.</p>
+  <div class="route">Madrid &rarr; C&aacute;diz &rarr; Seville &rarr; Granada &rarr; Valencia &rarr; Barcelona</div>
+</div>
+<div class="container">
+  <a class="tile" href="plan.html">
+    <span class="tag">Start here</span>
+    <h2>The Master Plan</h2>
+    <p>City-by-city: where we stay, what we do, where we eat and shop, trains and flights, the booking calendar. Researched and fact-checked.</p>
+  </a>
+  <a class="tile" href="day-plans.html">
+    <span class="tag">Hour by hour</span>
+    <h2>Detailed Day Plans</h2>
+    <p>C&aacute;diz and the C&oacute;rdoba day trip planned to the hour — kid anchors, siestas, fallbacks. More cities coming.</p>
+  </a>
+  <a class="tile" href="options.html">
+    <span class="tag">Background</span>
+    <h2>How We Chose This Route</h2>
+    <p>The three itinerary options we compared before locking the final one. For the curious.</p>
+  </a>
+</div>
+<p class="foot">Tap any card &middot; works offline-ish once loaded &middot; every place links to Google Maps</p>
+</body>
+</html>

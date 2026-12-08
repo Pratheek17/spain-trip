@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spain 2027 — Detailed Day Plans</title>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f8f9fa; --surface2: #f1f3f5; --text: #1a1a2e; --text-muted: #6b7280;
+  --accent: #4f46e5; --accent-light: #eef2ff; --accent-hover: #4338ca; --border: #e5e7eb; --border-light: #f0f0f0;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05); --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --radius: 8px; --radius-lg: 12px; --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font); background: var(--surface); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+.maplink { font-size:0.78rem; white-space:nowrap; }
+.hero { text-align:center; padding:44px 20px 28px; background:var(--bg); border-bottom:1px solid var(--border); }
+.hero h1 { font-size:1.7rem; font-weight:700; } .hero p { color:var(--text-muted); font-size:0.92rem; max-width:680px; margin:0 auto; }
+.controls { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:10px 20px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.controls input { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:var(--radius); font-size:0.85rem; width:220px; outline:none; }
+.controls input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+.controls button { background:var(--bg); border:1px solid var(--border); color:var(--text-muted); padding:7px 12px; border-radius:var(--radius); cursor:pointer; font-size:0.78rem; }
+.controls button:hover, .controls button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.container { max-width:960px; margin:0 auto; padding:20px 16px; }
+.card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); margin-bottom:10px; box-shadow:var(--shadow-sm); }
+.card:hover { box-shadow:var(--shadow-md); }
+.card-header { padding:18px 24px; cursor:pointer; position:relative; }
+.card-title { font-size:1.1rem; font-weight:600; padding-right:24px; }
+.card-subtitle { font-size:0.85rem; color:var(--text-muted); margin-top:2px; }
+.card-meta { display:flex; gap:8px; align-items:center; margin-bottom:4px; flex-wrap:wrap; }
+.card-toggle { position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:1.1rem; color:var(--text-muted); transition:transform 0.3s; }
+.card.open .card-toggle { transform:translateY(-50%) rotate(180deg); }
+.card-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.card.open .card-body { max-height:60000px; }
+.badge { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.8px; padding:2px 8px; border-radius:4px; font-weight:600; }
+.badge-primary { background:var(--accent-light); color:var(--accent); }
+.badge-secondary { background:#f0fdf4; color:#16a34a; }
+.badge-muted { background:var(--surface2); color:var(--text-muted); }
+.badge-amber { background:#fffbeb; color:#d97706; }
+.section-label { text-align:center; padding:26px 0 12px; color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; }
+.timeline { padding:0 24px 20px; }
+.slot { display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--border-light); }
+.slot:last-child { border-bottom:none; }
+.slot-time { min-width:72px; font-weight:700; color:var(--accent); font-size:0.85rem; padding-top:2px; }
+.slot-body { flex:1; font-size:0.88rem; }
+.slot-body .t { font-weight:600; color:var(--text); }
+.slot-body .d { color:var(--text-muted); font-size:0.85rem; line-height:1.65; }
+.kid { background:#f0fdf4; color:#16a34a; font-size:0.62rem; padding:1px 6px; border-radius:3px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-left:6px; vertical-align:middle; }
+.note { margin:0 24px 18px; padding:12px 16px; background:var(--accent-light); border:1px solid #c7d2fe; border-radius:var(--radius); font-size:0.86rem; }
+.warn { margin:0 24px 18px; padding:12px 16px; background:#fffbeb; border:1px solid #fde68a; border-radius:var(--radius); font-size:0.86rem; color:#92400e; }
+@media (max-width:640px) { .hero h1{font-size:1.35rem} .controls input{width:100%} .card-header{padding:14px 16px} .timeline{padding:0 12px 16px} .slot{flex-direction:column; gap:2px} .slot-time{min-width:auto} }
+@media print { .card-body { max-height:none !important; } .controls { display:none; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Spain 2027 — Detailed Day Plans</h1>
+  <p>Hour-by-hour, kid-anchored, with maps and fallbacks. Route v2 (6 bases). Built city by city — C&aacute;diz + the C&oacute;rdoba spoke are done; remaining cities follow. Video references folded in: Spain Revealed's C&aacute;diz walking tour, Our Travel Place's C&oacute;rdoba day trip.</p>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search..." oninput="filterItems()">
+  <button onclick="filterCategory(0)" class="active" data-filter="0">All</button>
+  <button onclick="filterCategory(3)" data-filter="3">C&aacute;diz</button>
+  <button onclick="filterCategory(4)" data-filter="4">C&oacute;rdoba spoke</button>
+  <button onclick="expandAll()">Expand All</button>
+  <button onclick="collapseAll()">Collapse All</button>
+</div>
+
+<div class="container">
+
+<div class="section-label">C&aacute;diz — 3 Nights (D3–D6, Fri–Mon)</div>
+
+<div class="card open" data-category="3">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">D3 Friday</span><span class="badge badge-muted">Travel + first swim</span></div>
+    <h3 class="card-title">D3 — Madrid &rarr; C&aacute;diz, straight to the beach</h3>
+    <p class="card-subtitle">One train, zero ambition after it. The day's only job: sand before sunset.</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="timeline">
+      <div class="slot"><div class="slot-time">08:00</div><div class="slot-body"><span class="t">Breakfast at the apartment / hotel buffet</span><div class="d">Picnic for the train was bought last night (Carrefour Express, Plaza del &Aacute;ngel — open till midnight).</div></div></div>
+      <div class="slot"><div class="slot-time">09:35</div><div class="slot-body"><span class="t">Alvia direct Madrid &rarr; C&aacute;diz (~4h)</span><div class="d">Seats booked T&minus;2-3 months, table seats if available. Tablet charged, snacks rationed: one at Despe&ntilde;aperros (the mountain pass, ~90 min in — real scenery moment), one after C&oacute;rdoba. The train passes through C&oacute;rdoba and Seville — a nice preview of the week.</div></div></div>
+      <div class="slot"><div class="slot-time">13:45</div><div class="slot-body"><span class="t">Arrive C&aacute;diz, taxi or 15-min walk to base</span><div class="d">The station is inside the old town <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Estacion+de+Cadiz" target="_blank">[map]</a>. Check in (Parador or La Vi&ntilde;a apartment), unpack ONCE — this is home for 3 nights.</div></div></div>
+      <div class="slot"><div class="slot-time">15:00</div><div class="slot-body"><span class="t">Late tapas lunch near base</span><div class="d">If Parador: the pool-bar does the job today. If La Vi&ntilde;a: Freidur&iacute;a Las Flores for the first fried-fish cone <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Freiduria+Las+Flores+Cadiz" target="_blank">[map]</a>.</div></div></div>
+      <div class="slot"><div class="slot-time">16:30</div><div class="slot-body"><span class="t">La Caleta beach <span class="kid">kid anchor</span></span><div class="d">The 5pm Atlantic light, shallow calm water between two forts, sandcastle hours <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Playa+La+Caleta+Cadiz" target="_blank">[map]</a>. Adults alternate swims. Beach gear bought here if not carried (shops on Calle de la Palma).</div></div></div>
+      <div class="slot"><div class="slot-time">19:30</div><div class="slot-body"><span class="t">Sunset from the Caleta promenade</span><div class="d">The balneario (spa building) silhouette sunset is the city's postcard. Ice cream from any heladeria on the walk back.</div></div></div>
+      <div class="slot"><div class="slot-time">20:30</div><div class="slot-body"><span class="t">Early dinner, La Vi&ntilde;a</span><div class="d">Taberna Casa Manteca — chicharrones on waxed paper, payoyo cheese; kids are furniture here <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Taberna+Casa+Manteca+Cadiz" target="_blank">[map]</a>. Kid asleep by 21:30; you're 5 minutes from bed.</div></div></div>
+    </div>
+    <div class="note"><strong>Collapse mode:</strong> if the train wrecked everyone — Parque Genov&eacute;s (waterfall grotto + playground, 5 min away) instead of the beach, dinner at the hotel. Nothing is lost; D4 and D5 both have beach hours.</div>
+  </div>
+</div>
+
+<div class="card open" data-category="3">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">D4 Saturday</span><span class="badge badge-secondary">Spain Revealed walking route, kid-adapted</span></div>
+    <h3 class="card-title">D4 — The full C&aacute;diz loop: old town &rarr; camera obscura &rarr; sea walls &rarr; Caleta</h3>
+    <p class="card-subtitle">The video's exact route (El P&oacute;pulo &rarr; La Vi&ntilde;a), resequenced for a 5-year-old: heavy walking in the cool morning, water and parks after lunch.</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="note"><strong>Route logic:</strong> Spain Revealed's tour runs El P&oacute;pulo &rarr; Roman Theatre &rarr; Cathedral &rarr; Plaza San Juan de Dios &rarr; Torre Tavira &rarr; Gadir excavation &rarr; Alameda Apodaca &rarr; Parque Genov&eacute;s &rarr; Santa Catalina &rarr; La Caleta &rarr; La Vi&ntilde;a. We keep their order (it's geographically optimal — one clockwise loop, ~4 km total) but drop the Gadir archaeological site (below-ground Phoenician ruins; wrong audience at 5) and convert their afternoon into beach time. Total morning walking: ~2 km with stops every 300 m.</div>
+    <div class="timeline">
+      <div class="slot"><div class="slot-time">09:00</div><div class="slot-body"><span class="t">Breakfast in Plaza San Juan de Dios</span><div class="d">Churros + mollete toast at a terrace on the big palm square by the city hall <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Plaza+San+Juan+de+Dios+Cadiz" target="_blank">[map]</a>. You're starting at the video's midpoint because it's the best breakfast square.</div></div></div>
+      <div class="slot"><div class="slot-time">09:45</div><div class="slot-body"><span class="t">El P&oacute;pulo — the oldest quarter</span><div class="d">Three 13th-century arches, lanes a kid can run; find the Roman Theatre entrance tucked behind (free; entry via Posadilla street) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Teatro+Romano+de+Cadiz" target="_blank">[map]</a>. 20 minutes of "we're standing on 2,000 years" — the under-seat tunnel is the kid moment.</div></div></div>
+      <div class="slot"><div class="slot-time">10:30</div><div class="slot-body"><span class="t">Cathedral square + tower view decision</span><div class="d">See the gold-domed cathedral from the square (free) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Cadiz" target="_blank">[map]</a>; skip the interior (museum territory). Optional: climb the Levante tower — it's a RAMP not stairs, genuinely doable with a 5yo, ~&euro;7 w/ cathedral ticket. Decide by legs.</div></div></div>
+      <div class="slot"><div class="slot-time">11:15</div><div class="slot-body"><span class="t">Torre Tavira camera obscura <span class="kid">kid anchor</span></span><div class="d">The 10-minute camera obscura show — the whole city projected live onto a dish in a dark room; operators move the mirror on request. Magic trick + spy device = 5yo gold. Timed sessions every 30 min, book the 11:30 on arrival or online <a href="https://www.torretavira.com/en/" target="_blank">torretavira.com</a> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Torre+Tavira+Cadiz" target="_blank">[map]</a>.</div></div></div>
+      <div class="slot"><div class="slot-time">12:15</div><div class="slot-body"><span class="t">Mercado Central — the free aquarium</span><div class="d">The fish hall at full Saturday roar: tuna the size of him, spider crabs, eels <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercado+Central+de+Abastos+Cadiz" target="_blank">[map]</a>. Grab fruit; the rincón gastron&oacute;mico corner does shrimp fritters if lunch wants to start early.</div></div></div>
+      <div class="slot"><div class="slot-time">13:30</div><div class="slot-body"><span class="t">Lunch: El Faro de C&aacute;diz (the one booked meal)</span><div class="d">Tortillitas de camarones — lacy shrimp fritters, the city's dish — plus whatever the Atlantic landed <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=El+Faro+de+Cadiz" target="_blank">[map]</a>. Book ahead; it's 5 min from La Caleta.</div></div></div>
+      <div class="slot"><div class="slot-time">15:00</div><div class="slot-body"><span class="t">Siesta / pool</span><div class="d">Non-negotiable. Adults alternate: one naps with him, the other gets a solo rampart walk or a caf&eacute; hour.</div></div></div>
+      <div class="slot"><div class="slot-time">17:00</div><div class="slot-body"><span class="t">Alameda Apodaca &rarr; Parque Genov&eacute;s <span class="kid">kid anchor</span></span><div class="d">The video's seafront finale, at kid pace: giant ficus trees with walk-in roots on the Alameda <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Alameda+Apodaca+Cadiz" target="_blank">[map]</a>, then Parque Genov&eacute;s' waterfall grotto, duck pond and playground <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parque+Genoves+Cadiz" target="_blank">[map]</a>.</div></div></div>
+      <div class="slot"><div class="slot-time">18:30</div><div class="slot-body"><span class="t">Santa Catalina castle (free) + Caleta golden hour</span><div class="d">The star-shaped fort at La Caleta's north end — free entry, ramparts to patrol, usually an art exhibit inside <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Castillo+de+Santa+Catalina+Cadiz" target="_blank">[map]</a>. Then a last-light splash or sandcastle session below.</div></div></div>
+      <div class="slot"><div class="slot-time">20:30</div><div class="slot-body"><span class="t">Dinner back in La Vi&ntilde;a</span><div class="d">Freidur&iacute;a cones on the plaza, or Taberna La Manzanilla for the adults' sherry nightcap after kid bedtime (apartment advantage).</div></div></div>
+    </div>
+    <div class="warn"><strong>Known closure:</strong> the OTHER fort — San Sebasti&aacute;n, at the causeway's end — has a shut interior (long-term works). The causeway walk itself (Paseo Fernando Qui&ntilde;ones) is open and is tomorrow's sunrise option. Santa Catalina (today's fort) is the open one — don't confuse the two.</div>
+  </div>
+</div>
+
+<div class="card open" data-category="3">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">D5 Sunday</span><span class="badge badge-secondary">The wildlife wildcard</span></div>
+    <h3 class="card-title">D5 — Tarifa whale boat (plan A) or the great do-nothing beach day (plan B)</h3>
+    <p class="card-subtitle">Decided the night before by the Strait wind forecast — FIRMM confirms/cancels sailings on weather. Both versions are good days; only one needs an alarm clock.</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="note"><strong>Go/no-go, Saturday 21:00:</strong> check wind at <a href="https://www.windguru.cz/48" target="_blank">windguru (Tarifa)</a> — Levante over ~25 knots = boats likely cancelled. Call FIRMM (+34 956 627008, booked 2-3 days ahead) to confirm the morning sailing. Cancelled &rarr; Plan B, zero drama.</div>
+    <div class="timeline">
+      <div class="slot"><div class="slot-time">07:45</div><div class="slot-body"><span class="t">PLAN A — early Comes bus C&aacute;diz &rarr; Tarifa</span><div class="d">~1h40 (<a href="https://tgcomes.es" target="_blank">tgcomes.es</a>, ~&euro;15, buy the day before). Breakfast = bakery raid eaten on the bus. He sleeps or watches the wind farms roll by.</div></div></div>
+      <div class="slot"><div class="slot-time">10:00</div><div class="slot-body"><span class="t">FIRMM intro talk (arrive 1h before sailing)</span><div class="d">Office inside Tarifa harbour <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=FIRMM+Tarifa" target="_blank">[map]</a>. The 30-min marine-biologist talk is pitched kid-friendly — he'll board knowing what a pilot whale is.</div></div></div>
+      <div class="slot"><div class="slot-time">11:00</div><div class="slot-body"><span class="t">The boat: 2h in the Strait <span class="kid">kid anchor</span></span><div class="d">Pilot whales + common/striped dolphins near-guaranteed in May; Africa visible 14 km across. &euro;50 adult / &euro;15 child. Windbreakers on everyone — it's cold on the water even in May. Seasickness strips if anyone's prone.</div></div></div>
+      <div class="slot"><div class="slot-time">13:30</div><div class="slot-body"><span class="t">Lunch in Tarifa old town + castle walls glance</span><div class="d">Tarifa's lanes are 20 minutes of wander; lunch on Calle Sancho IV El Bravo (tuna everything — this is almadraba country).</div></div></div>
+      <div class="slot"><div class="slot-time">16:00</div><div class="slot-body"><span class="t">Bus back; collapse clause active</span><div class="d">Home ~18:00. Evening = Caleta amble or nothing at all. Dinner near base.</div></div></div>
+      <div class="slot"><div class="slot-time">—</div><div class="slot-body"><span class="t">PLAN B — Playa de la Victoria day <span class="kid">kid anchor</span></span><div class="d">Sleep in. Bus 1 or a 20-min promenade walk to the big beach <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Playa+de+la+Victoria+Cadiz" target="_blank">[map]</a>: miles of flat sand, chiringuito lunch (espeto sardines), bucket-and-spade till 17:00, siesta, then the D4 leftovers — causeway sunrise-walk swapped to sunset, or a second Genov&eacute;s playground hour. The whole day costs &euro;30 and he may rank it #1 of the trip.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card open" data-category="3">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">D6 Monday</span><span class="badge badge-muted">Departure done right</span></div>
+    <h3 class="card-title">D6 — Causeway morning, easy train to Seville</h3>
+    <p class="card-subtitle">No alarm. One last sea walk, the 12:30-ish train, Plaza de Espa&ntilde;a rowboats by dusk.</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="timeline">
+      <div class="slot"><div class="slot-time">09:00</div><div class="slot-body"><span class="t">Paseo Fernando Qui&ntilde;ones — the causeway walk</span><div class="d">Out over the sea toward San Sebasti&aacute;n fort (interior shut; the walk is the point), crab-spotting on the rocks at the edges <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Paseo+Fernando+Quinones+Cadiz" target="_blank">[map]</a>. 45 minutes out and back.</div></div></div>
+      <div class="slot"><div class="slot-time">10:30</div><div class="slot-body"><span class="t">Pack + checkout, last churros</span><div class="d">Mercado Central stalls for the train picnic (Monday = market open, fish hall quieter than Saturday).</div></div></div>
+      <div class="slot"><div class="slot-time">12:30</div><div class="slot-body"><span class="t">Train C&aacute;diz &rarr; Seville (~1h30, from &euro;3 booked ahead)</span><div class="d">~13 daily — no stress if the morning runs long. Jerez slides past the window; you'll be back there Tuesday for the horses.</div></div></div>
+      <div class="slot"><div class="slot-time">14:30</div><div class="slot-body"><span class="t">Seville check-in + POOL</span><div class="d">It's 30&deg;C+; the afternoon IS the pool. Seville days start at 17:00 in May.</div></div></div>
+      <div class="slot"><div class="slot-time">18:00</div><div class="slot-body"><span class="t">Plaza de Espa&ntilde;a rowboat at golden hour <span class="kid">kid anchor</span></span><div class="d">&euro;6/35 min, cash. Then tiles, bridges, horse carriages. Standing-tapas dinner at Bodega Santa Cruz "Las Columnas". (Seville's full days get their own cards next.)</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">C&oacute;rdoba — Optional Spoke from Seville (D8)</div>
+
+<div class="card open" data-category="4">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-amber">Optional</span><span class="badge badge-muted">Our Travel Place route + the free-entry trick</span></div>
+    <h3 class="card-title">C&oacute;rdoba day trip — only if D7 went well, and only the half-day version</h3>
+    <p class="card-subtitle">The video's full loop is an adult day. The kid-honest version: early AVE, free Mezquita hour, Flower Alley, Roman Bridge, home by siesta.</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="note"><strong>The trick that makes it work:</strong> the Mezquita is <strong>free 08:30–09:30 weekdays</strong> (exit by 09:30, no groups, near-empty). That turns the trip's biggest museum-shaped risk into a 45-minute wow — the candy-striped arch forest genuinely lands with kids when the hall is silent and they can roam. Verify the free hour still holds when booking: <a href="https://mezquita-catedraldecordoba.es/en/" target="_blank">mezquita-catedraldecordoba.es</a>.</div>
+    <div class="timeline">
+      <div class="slot"><div class="slot-time">07:30</div><div class="slot-body"><span class="t">AVE Seville &rarr; C&oacute;rdoba (~45 min)</span><div class="d">Arrive ~08:15 per the video's advice. Taxi from station to the Mezquita quarter (~10 min) — skip the video's Agriculture Gardens leg; that's commute padding.</div></div></div>
+      <div class="slot"><div class="slot-time">08:30</div><div class="slot-body"><span class="t">Mezquita in the free hour <span class="kid">kid anchor</span></span><div class="d">The arches at dawn light, nearly alone <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mezquita-Catedral+de+Cordoba" target="_blank">[map]</a>. Out by 09:30 — which is exactly a 5yo's attention budget anyway.</div></div></div>
+      <div class="slot"><div class="slot-time">09:40</div><div class="slot-body"><span class="t">Calleja de las Flores + Juder&iacute;a lanes</span><div class="d">The flower alley before the crowds (video: "go early") <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Calleja+de+las+Flores+Cordoba" target="_blank">[map]</a>; whitewashed lanes, patios glimpsed through gates. <strong>May bonus: if the trip overlaps the Patio Festival (first two weeks of May), the courtyards are open and free — this alone upgrades the day.</strong></div></div></div>
+      <div class="slot"><div class="slot-time">10:30</div><div class="slot-body"><span class="t">Second breakfast on a patio square</span><div class="d">Salmorejo for adults, tostada for him. San Basilio quarter if the festival's on.</div></div></div>
+      <div class="slot"><div class="slot-time">11:15</div><div class="slot-body"><span class="t">Roman Bridge + Calahorra tower walk <span class="kid">kid anchor</span></span><div class="d">A 2,000-year-old bridge you can run across, river views, the city gate <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Puente+Romano+de+Cordoba" target="_blank">[map]</a>. Skip the Alc&aacute;zar de los Reyes (you have Seville's) — the video includes it; we don't need two Alc&aacute;zars in one week.</div></div></div>
+      <div class="slot"><div class="slot-time">12:30</div><div class="slot-body"><span class="t">AVE back; Seville by 13:30 for lunch + pool siesta</span><div class="d">Total time on feet in C&oacute;rdoba: ~3.5 hours. That's the whole point — it reads as a morning adventure, not a second travel day.</div></div></div>
+    </div>
+    <div class="warn"><strong>Skip-entirely clause:</strong> this spoke exists only if D7 (Jerez horses) left everyone energized. The default Thursday alternative is Mar&iacute;a Luisa park quadricycles + Triana — already in the main plan. Nobody flies home regretting a missed C&oacute;rdoba at age 5; they do regret a melted-down Thursday.</div>
+  </div>
+</div>
+
+<p style="text-align:center; color:var(--text-muted); font-size:0.75rem; padding:12px 0 32px;">
+Detailed day plans v1 — C&aacute;diz (D3-D6) + C&oacute;rdoba spoke, built 2026-12-05 against route v2 &middot; video refs: Spain Revealed (C&aacute;diz walking tour), Our Travel Place (C&oacute;rdoba from Seville) &middot; remaining cities (Madrid, Seville, Granada, Valencia, Barcelona) to be added next session &middot; companion docs: spain-final-plan.html (v2 master), price-tracker.html
+</p>
+
+</div>
+
+<script>
+let activeFilter = 0;
+function filterItems() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const cat = parseInt(card.dataset.category || '0');
+    card.style.display = ((!q || text.includes(q)) && (activeFilter === 0 || cat === activeFilter)) ? '' : 'none';
+  });
+}
+function filterCategory(c) {
+  activeFilter = c;
+  document.querySelectorAll('.controls button[data-filter]').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-filter="${c}"]`).classList.add('active');
+  filterItems();
+}
+function expandAll() { document.querySelectorAll('.card').forEach(c => { if (c.style.display !== 'none') c.classList.add('open'); }); }
+function collapseAll() { document.querySelectorAll('.card').forEach(c => c.classList.remove('open')); }
+</script>
+</body>
+</html>

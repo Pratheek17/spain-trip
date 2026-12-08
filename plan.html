@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spain Final Plan — 15 Nights, Madrid to Barcelona (v2, researched)</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8f9fa;
+  --surface2: #f1f3f5;
+  --surface-hover: #e9ecef;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-hover: #4338ca;
+  --border: #e5e7eb;
+  --border-light: #f0f0f0;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font); background: var(--surface); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.maplink { font-size:0.78rem; white-space:nowrap; }
+.hero { text-align:center; padding:48px 20px 32px; background:var(--bg); border-bottom:1px solid var(--border); }
+.hero h1 { font-size:1.8rem; font-weight:700; color:var(--text); margin-bottom:6px; }
+.hero p { color:var(--text-muted); font-size:0.95rem; max-width:680px; margin:0 auto; }
+.stats { display:flex; justify-content:center; gap:32px; margin-top:20px; flex-wrap:wrap; }
+.stat-num { font-size:1.6rem; font-weight:700; color:var(--accent); }
+.stat-label { font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+.controls { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:10px 20px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.controls input { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:var(--radius); font-size:0.85rem; width:220px; outline:none; }
+.controls input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+.controls button { background:var(--bg); border:1px solid var(--border); color:var(--text-muted); padding:7px 12px; border-radius:var(--radius); cursor:pointer; font-size:0.78rem; transition:all 0.15s; }
+.controls button:hover, .controls button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.container { max-width:960px; margin:0 auto; padding:20px 16px; }
+.card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); margin-bottom:10px; box-shadow:var(--shadow-sm); transition:all 0.2s; }
+.card:hover { box-shadow:var(--shadow-md); }
+.card-header { padding:18px 24px; cursor:pointer; position:relative; }
+.card-title { font-size:1.1rem; font-weight:600; color:var(--text); margin:0; padding-right:24px; }
+.card-subtitle { font-size:0.85rem; color:var(--text-muted); margin:2px 0 0; }
+.card-meta { display:flex; gap:8px; align-items:center; margin-bottom:4px; flex-wrap:wrap; }
+.card-toggle { position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:1.1rem; color:var(--text-muted); transition:transform 0.3s; }
+.card.open .card-toggle { transform:translateY(-50%) rotate(180deg); }
+.card-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.card.open .card-body { max-height:50000px; }
+.badge { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.8px; padding:2px 8px; border-radius:4px; font-weight:600; }
+.badge-primary { background:var(--accent-light); color:var(--accent); }
+.badge-secondary { background:#f0fdf4; color:#16a34a; }
+.badge-muted { background:var(--surface2); color:var(--text-muted); }
+.badge-amber { background:#fffbeb; color:#d97706; }
+.badge-red { background:#fef2f2; color:#dc2626; }
+.bullets-container { padding:0 24px 20px; }
+.bullet { border-left:3px solid var(--border); padding:10px 14px; margin-bottom:3px; cursor:pointer; border-radius:0 var(--radius) var(--radius) 0; transition:all 0.15s; position:relative; }
+.bullet:hover { background:var(--surface); border-left-color:var(--accent); }
+.bullet.expanded { background:var(--surface); border-left-color:var(--accent); }
+.bullet-summary { display:flex; align-items:flex-start; gap:10px; }
+.bullet-num { background:var(--accent-light); color:var(--accent); min-width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.68rem; font-weight:600; flex-shrink:0; }
+.bullet-text { font-size:0.9rem; flex:1; }
+.bullet-arrow { color:var(--text-muted); font-size:0.75rem; transition:transform 0.3s; flex-shrink:0; margin-top:4px; }
+.bullet.expanded .bullet-arrow { transform:rotate(180deg); }
+.bullet-detail { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+.bullet.expanded .bullet-detail { max-height:6000px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
+.bullet-detail p { font-size:0.88rem; line-height:1.75; color:var(--text-muted); margin-bottom:6px; }
+.bullet-detail strong { color:var(--text); }
+.verdict { margin:0 24px 20px; padding:16px 20px; background:var(--accent-light); border:1px solid #c7d2fe; border-radius:var(--radius); }
+.verdict strong { color:var(--accent); }
+.verdict p { font-size:0.9rem; line-height:1.7; }
+.warn { margin:0 24px 20px; padding:14px 18px; background:#fffbeb; border:1px solid #fde68a; border-radius:var(--radius); }
+.warn p { font-size:0.88rem; line-height:1.7; color:#92400e; }
+.section-label { text-align:center; padding:28px 0 12px; color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; }
+.vs-table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+.vs-table th, .vs-table td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--border-light); vertical-align:top; }
+.vs-table th { font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); background:var(--surface); }
+.vs-table td:first-child { font-weight:600; color:var(--text); white-space:nowrap; }
+.vs-table-wrap { padding:0 24px 20px; overflow-x:auto; }
+.comment-btn { display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:var(--accent); color:#fff; border:none; border-radius:var(--radius); padding:4px 10px; font-size:0.7rem; cursor:pointer; z-index:10; }
+.bullet:hover .comment-btn { display:block; }
+.comment-form { margin-top:8px; display:flex; gap:6px; }
+.comment-form textarea { flex:1; border:1px solid var(--border); border-radius:var(--radius); padding:6px 10px; font-size:0.82rem; font-family:var(--font); resize:vertical; min-height:36px; }
+.comment-form button { background:var(--accent); color:#fff; border:none; border-radius:var(--radius); padding:6px 14px; font-size:0.78rem; cursor:pointer; }
+.comment-form button:hover { background:var(--accent-hover); }
+.comment-toast { position:fixed; bottom:20px; right:20px; background:#10b981; color:#fff; padding:10px 20px; border-radius:var(--radius); font-size:0.85rem; z-index:9999; animation:fadeOut 2s 1s forwards; }
+@keyframes fadeOut { to { opacity:0; } }
+@media (max-width:640px) {
+  .hero h1 { font-size:1.4rem; }
+  .controls input { width:100%; }
+  .card-header { padding:14px 16px; }
+  .bullets-container { padding:0 12px 16px; }
+  .vs-table-wrap { padding:0 12px 16px; }
+}
+@media print { .card-body { max-height:none !important; } .controls { display:none; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Spain — The Full South, 15 Nights (v2)</h1>
+  <p>Madrid (+Toledo) &rarr; C&aacute;diz &rarr; Seville (+Jerez) &rarr; Granada &rarr; Valencia &rarr; Barcelona. 2 adults + a 5-year-old. Researched edition: live stay options, supermarkets per base, official ticket links, maps everywhere &mdash; adversarially verified Nov 2026.</p>
+  <div class="stats">
+    <div><div class="stat-num">15n</div><div class="stat-label">6 bases</div></div>
+    <div><div class="stat-num">Wed</div><div class="stat-label">Must land on</div></div>
+    <div><div class="stat-num">1h05</div><div class="stat-label">GRX&rarr;VLC flight</div></div>
+    <div><div class="stat-num">v2</div><div class="stat-label">Post-review</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search..." oninput="filterItems()">
+  <button onclick="filterCategory(0)" class="active" data-filter="0">All</button>
+  <button onclick="filterCategory(1)" data-filter="1">Calendar</button>
+  <button onclick="filterCategory(2)" data-filter="2">Madrid</button>
+  <button onclick="filterCategory(3)" data-filter="3">C&aacute;diz</button>
+  <button onclick="filterCategory(4)" data-filter="4">Seville</button>
+  <button onclick="filterCategory(5)" data-filter="5">Granada</button>
+  <button onclick="filterCategory(6)" data-filter="6">Valencia</button>
+  <button onclick="filterCategory(7)" data-filter="7">Barcelona</button>
+  <button onclick="filterCategory(8)" data-filter="8">Review</button>
+  <button onclick="expandAll()">Expand All</button>
+  <button onclick="collapseAll()">Collapse All</button>
+</div>
+
+<div class="container">
+
+<div class="section-label">The Calendar — Day-of-Week Locks</div>
+
+<div class="card open" data-category="1">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Route v2</span><span class="badge badge-amber">Land on a WEDNESDAY</span></div>
+    <h3 class="card-title">Four things only run on certain days — the whole trip must land on a Wednesday</h3>
+    <p class="card-subtitle">Worked example: Wed 12 May &rarr; Thu 27 May 2027. Every lock satisfied except Tibidabo (weekends-only; sacrificed, see Barcelona).</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="verdict">
+      <p><strong>The locks:</strong> Jerez horse show = Tue/Thu only &middot; Vueling Granada&rarr;Valencia = Tue/Thu/Sat only (May) &middot; Granada science park closed Mondays &middot; Tibidabo = weekends only. A Wednesday landing satisfies the first three; Tibidabo can't coexist with them on 2 Barcelona nights &mdash; it loses (Park G&uuml;ell + beach is the finale instead).</p>
+    </div>
+    <div class="vs-table-wrap">
+      <table class="vs-table">
+        <tr><th>Day</th><th>Date (example)</th><th>City</th><th>Anchor</th></tr>
+        <tr><td>D1 Wed</td><td>12 May</td><td>Madrid</td><td>Land, Retiro evening</td></tr>
+        <tr><td>D2 Thu</td><td>13 May</td><td>Madrid</td><td>Toledo day trip</td></tr>
+        <tr><td>D3 Fri</td><td>14 May</td><td>&rarr; C&aacute;diz</td><td>Alvia ~4h direct; La Caleta by 5pm</td></tr>
+        <tr><td>D4 Sat</td><td>15 May</td><td>C&aacute;diz</td><td>Sea walls, causeway, La Vi&ntilde;a</td></tr>
+        <tr><td>D5 Sun</td><td>16 May</td><td>C&aacute;diz</td><td>Tarifa whale boat (or Victoria beach)</td></tr>
+        <tr><td>D6 Mon</td><td>17 May</td><td>&rarr; Seville</td><td>Train 1h30; Plaza de Espa&ntilde;a dusk</td></tr>
+        <tr><td>D7 Tue</td><td>18 May</td><td>Seville</td><td><strong>Jerez horses 12:00 (Tue lock)</strong> — 1h train spoke</td></tr>
+        <tr><td>D8 Wed</td><td>19 May</td><td>Seville</td><td>Alc&aacute;zar gardens, river cruise, flamenco (Museo del Baile)</td></tr>
+        <tr><td>D9 Thu</td><td>20 May</td><td>&rarr; Granada</td><td>Direct train 2h35; tea-street evening</td></tr>
+        <tr><td>D10 Fri</td><td>21 May</td><td>Granada</td><td>Generalife gardens + science park (<strong>not-Monday lock</strong>)</td></tr>
+        <tr><td>D11 Sat</td><td>22 May</td><td>&rarr; Valencia</td><td><strong>Vueling GRX&rarr;VLC 1h05 (Sat lock)</strong></td></tr>
+        <tr><td>D12 Sun</td><td>23 May</td><td>Valencia</td><td>Oceanogr&agrave;fic full day</td></tr>
+        <tr><td>D13 Mon</td><td>24 May</td><td>Valencia</td><td>Bioparc + beach + Albufera sunset boat</td></tr>
+        <tr><td>D14 Tue</td><td>25 May</td><td>&rarr; Barcelona</td><td>Gulliver morning; Euromed ~3h</td></tr>
+        <tr><td>D15 Wed</td><td>26 May</td><td>Barcelona</td><td>Park G&uuml;ell + Barceloneta + Rocambolesc</td></tr>
+        <tr><td>D16 Thu</td><td>27 May</td><td>Fly home</td><td>BCN &rarr; BLR</td></tr>
+      </table>
+    </div>
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">1</span><span class="bullet-text">The Granada&rarr;Valencia leg: fly it (new finding, changes v1)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Verified: there is <strong>no direct train</strong>; rail means ~6h+ via C&oacute;rdoba (one daily) or ~5.5-6h via a Madrid transfer. But <strong>Vueling opens a direct GRX&rarr;VLC route in March 2027: ~1h05, Tue/Thu/Sat in May</strong> (<a href="https://www.vueling.com" target="_blank">vueling.com</a>). Book it when the May schedule loads; it's a brand-new route, so keep the via-Madrid Renfe itinerary as the named fallback and don't prepay non-refundable Valencia plans on arrival day. A 1-hour flight versus a 6-hour train with a 5-year-old is not a debate.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">2</span><span class="bullet-text">Booking calendar with links — what to lock and when</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p><strong>Now:</strong> flights BLR&rarr;MAD / BCN&rarr;BLR (<a href="https://www.emirates.com" target="_blank">Emirates</a> / <a href="https://www.qatarairways.com" target="_blank">Qatar</a>); Parador de C&aacute;diz + (if splurging) Parador de Granada on <a href="https://paradores.es/en" target="_blank">paradores.es</a> &mdash; the Granada one books out ~8-12 months ahead. <strong>Feb-Mar 2027 (T&minus;2-3mo):</strong> all trains on <a href="https://www.renfe.com/es/en" target="_blank">renfe.com</a> (Madrid&rarr;C&aacute;diz Alvia morning departure especially); Vueling GRX&rarr;VLC; Alhambra gardens tickets on <a href="https://tickets.alhambra-patronato.es" target="_blank">tickets.alhambra-patronato.es</a> (April-May sells out 1-2 months out; under-12s free but need their own named ticket); Jerez show on <a href="https://www.realescuela.org" target="_blank">realescuela.org</a>. <strong>T&minus;2-3 weeks:</strong> <a href="https://www.oceanografic.org/en/" target="_blank">Oceanogr&agrave;fic</a>, <a href="https://www.bioparcvalencia.es" target="_blank">Bioparc</a>, <a href="https://parkguell.barcelona/en" target="_blank">Park G&uuml;ell</a>, <a href="https://www.alcazarsevilla.org" target="_blank">Alc&aacute;zar</a> (official site &mdash; the old sacatuentrada link is dead), FIRMM whale boat by phone/<a href="https://www.firmm.org/en/whale-watching" target="_blank">firmm.org</a> 2-3 days out (weather-dependent). All prices quoted on this page are as-of-Nov-2026 &mdash; expect small rises.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">3</span><span class="bullet-text">Escape valve, unchanged: Granada can still drop at D9</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>If the family is cooked by Seville: cancel Granada, take the direct Seville&rarr;Valencia train (~4h) on D9, gift a night each to Seville and Barcelona &mdash; and Barcelona then includes a weekend, which un-sacrifices Tibidabo. Keep Granada bookings refundable until D9 precisely for this.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">4</span><span class="bullet-text">Airbnb note — why some stay links below are Booking.com</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Live Airbnb listing URLs were pulled where the listing could actually be opened (C&aacute;diz, Granada, Valencia); where Airbnb blocked indexing (Madrid, Seville, Barcelona), equivalent apartment options on Booking.com are given instead &mdash; same inventory class, easier cancellation terms. Every stay below: open the link, re-check reviews and the lift/floor situation, and filter for your exact dates. For your own hunting, per-city Airbnb searches pre-filtered for 2 adults + 1 child: <a href="https://www.airbnb.com/s/Cadiz--Spain/homes?adults=2&children=1" target="_blank">C&aacute;diz</a> &middot; <a href="https://www.airbnb.com/s/Sevilla--Spain/homes?adults=2&children=1" target="_blank">Seville</a> &middot; <a href="https://www.airbnb.com/s/Granada--Spain/homes?adults=2&children=1" target="_blank">Granada</a> &middot; <a href="https://www.airbnb.com/s/Valencia--Spain/homes?adults=2&children=1" target="_blank">Valencia</a> &middot; <a href="https://www.airbnb.com/s/Barcelona--Spain/homes?adults=2&children=1" target="_blank">Barcelona</a> &middot; <a href="https://www.airbnb.com/s/Madrid--Spain/homes?adults=2&children=1" target="_blank">Madrid</a>.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Madrid — D1-D3 (2 nights)</div>
+
+<div class="card" data-category="2">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Base 1</span><span class="badge badge-red">2027 closures hit Madrid</span></div>
+    <h3 class="card-title">Madrid: arrival buffer — with two kid anchors under renovation</h3>
+    <p class="card-subtitle">Base: Atocha / Barrio de las Letras &middot; <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Barrio+de+las+Letras+Madrid" target="_blank">[map]</a></p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="warn"><p><strong>Verified closures:</strong> the Retiro boating lake (Estanque Grande) is scheduled to be <strong>drained for renovation during 2027</strong> &mdash; rowboats likely unavailable; the Palacio de Cristal is also under works. The Telef&eacute;rico cable car has been closed since 2022, reopening promised "end 2026 / Q1 2027" &mdash; genuinely uncertain for May. <strong>Backup kid anchor: Casa de Campo lake rowboats</strong> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Lago+Casa+de+Campo+Madrid" target="_blank">[map]</a>. Re-check both in March 2027: <a href="https://teleferico.emtmadrid.es/" target="_blank">teleferico.emtmadrid.es</a>.</p></div>
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D1</span><span class="bullet-text">Wed — land, Retiro evening (playgrounds + peacocks still fine)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>El Retiro itself stays open during the lake works: playgrounds, lawns, peacocks near the formal gardens <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parque+del+Retiro+Madrid" target="_blank">[map]</a>. Dinner near the hotel; churros at <a href="https://www.google.com/maps/search/?api=1&query=Chocolateria+San+Gines+Madrid" target="_blank">Chocolater&iacute;a San Gin&eacute;s [map]</a> if anyone's wired from the flight.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D2</span><span class="bullet-text">Thu — Toledo day trip (Avant 33m) + Casa de Campo boats evening</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Avant from Atocha ~9:30 (<a href="https://www.renfe.com/es/en" target="_blank">renfe.com</a>, ~&euro;11-16 one-way, reserved seats, sells ~2 months ahead; note Iryo/Ouigo do NOT serve Toledo). In Toledo: the escalators up the hill, sword-shop windows, marzipan at <a href="https://www.google.com/maps/search/?api=1&query=Santo+Tome+marzipan+Toledo" target="_blank">Santo Tom&eacute; [map]</a>, gorge views. Station&rarr;old town is a 20-25 min uphill walk or bus L61/62. Back by 4; evening rowboat on the Casa de Campo lake (metro Lago), lakeside dinner with Palacio Real views.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D3</span><span class="bullet-text">Fri — morning Alvia to C&aacute;diz (~4h direct, book early)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>The direct Madrid&ndash;C&aacute;diz Alvia runs only a few times daily &mdash; lock the ~9-10am departure at T&minus;2-3 months on <a href="https://www.renfe.com/es/en" target="_blank">renfe.com</a>. Picnic from the supermarkets below; staying near Atocha makes this a 10-minute roll-out morning.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">S</span><span class="bullet-text">Stay (3 options) / Supermarkets / Eat / Shop — Madrid</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail">
+        <p><strong>Stay:</strong> 1) <a href="https://www.booking.com/hotel/es/living-atocha-apartments.en-gb.html" target="_blank">Living Atocha Apartments</a> &mdash; serviced apartments beside Atocha station, multi-bed units, ~9.8 rated, lift + kitchen <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Living+Atocha+Apartments+Madrid" target="_blank">[map]</a>. 2) <a href="https://www.booking.com/hotel/es/cosy-apartment-in-the-heart-of-barrio-de-las-letras.html" target="_blank">Cosy Apartment, Barrio de las Letras</a> &mdash; 3BR/3BA with washer, walkable to Retiro. 3) <a href="https://www.booking.com/hotel/es/apartamento-pacifico-b.html" target="_blank">Apartamento Retiro (Pac&iacute;fico)</a> &mdash; 2BR, full kitchen, 9.0/48 reviews, quieter side. Hotel alternative: Only YOU Atocha (family rooms, opposite the station).</p>
+        <p><strong>Supermarkets:</strong> Mercadona, Ronda de Atocha (Mon-Sat 9-21:30) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercadona+Ronda+de+Atocha+Madrid" target="_blank">[map]</a> &middot; Carrefour Express, C. Santa Isabel 28 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Calle+Santa+Isabel+Madrid" target="_blank">[map]</a> &middot; Carrefour Express, Plaza del &Aacute;ngel 11 (open till ~midnight) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Plaza+del+Angel+Madrid" target="_blank">[map]</a>.</p>
+        <p><strong>Eat:</strong> Casa Dani tortilla, Mercado de la Paz (lunch) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Casa+Dani+Mercado+de+la+Paz+Madrid" target="_blank">[map]</a> &middot; San Gin&eacute;s churros &middot; Mercado de San Miguel early-evening graze <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercado+de+San+Miguel+Madrid" target="_blank">[map]</a> &middot; Lateral (Santa Ana) for pram-friendly tapas.</p>
+        <p><strong>Shop:</strong> El Corte Ingl&eacute;s (anything forgotten) &middot; Cuesta de Moyano book stalls by Retiro <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Cuesta+de+Moyano+Madrid" target="_blank">[map]</a>. <strong>Prado</strong> (optional adult shift-visit): <a href="https://www.museodelprado.es/en" target="_blank">museodelprado.es</a> &mdash; &euro;15, under-18 free, free entry Mon-Sat 18-20h; May 18 (Museum Day) is free all day &mdash; and falls inside the example dates.</p>
+        <p><strong>Fallback:</strong> Retiro playgrounds, always.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">C&aacute;diz — D3-D6 (3 nights)</div>
+
+<div class="card" data-category="3">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Base 2</span><span class="badge badge-secondary">Verified: Caleta Blue Flag, mid-May is festival-free</span></div>
+    <h3 class="card-title">C&aacute;diz: forts, coves, fried fish — the slowest stop</h3>
+    <p class="card-subtitle">Base: La Vi&ntilde;a / La Caleta &middot; <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Playa+La+Caleta+Cadiz" target="_blank">[map]</a> &middot; Jerez horse feria ends May 1 — prices normal mid-May</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D3</span><span class="bullet-text">Fri — arrive mid-afternoon, La Caleta by 5pm</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Swimsuits on, straight to La Caleta: calm, shallow, fort-framed, Blue-Flagged, with new lifeguard towers. Dinner: fried-fish paper cones from <a href="https://www.google.com/maps/search/?api=1&query=Freiduria+Las+Flores+Cadiz" target="_blank">Freidur&iacute;a Las Flores [map]</a> on a plaza bench.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D4</span><span class="bullet-text">Sat — sea walls + the causeway walk (fort interior is closed; the walk is the point)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Verified: Castillo de San Sebasti&aacute;n's interior is shut long-term, but the <strong>Paseo Fernando Qui&ntilde;ones causeway is open and free</strong> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Paseo+Fernando+Quinones+Cadiz" target="_blank">[map]</a> &mdash; walk out over the sea, rock-pool and crab-spot along it. Evening in Barrio de la Vi&ntilde;a: <a href="https://www.google.com/maps/search/?api=1&query=Taberna+Casa+Manteca+Cadiz" target="_blank">Casa Manteca [map]</a>, chicharrones on waxed paper, kids part of the furniture.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D5</span><span class="bullet-text">Sun — Tarifa whale boat (child 1-5: &euro;15) — or Victoria beach fallback</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Bus to Tarifa with Transportes Comes (<a href="https://tgcomes.es" target="_blank">tgcomes.es</a>, ~5/day, 1h30-45, ~&euro;15; take the earliest). <strong>FIRMM</strong> (<a href="https://www.firmm.org/en/whale-watching" target="_blank">firmm.org</a>): 2h tour &euro;50 adult / <strong>&euro;15 child 1-5</strong>, several daily sailings, 30-min intro talk first (arrive 1h early), book 2-3 days ahead (+34 956 627008) and watch the wind forecast &mdash; the Strait cancels boats. Pilot whales + dolphins near-guaranteed in May. Windy fallback: Playa de la Victoria <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Playa+de+la+Victoria+Cadiz" target="_blank">[map]</a>, miles of sand.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D6</span><span class="bullet-text">Mon — easy train to Seville (1h30, from &euro;3 booked ahead)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Media Distancia, ~13/day (<a href="https://www.renfe.com/es/en" target="_blank">renfe.com</a>). Jerez moved to a Tuesday day-trip from Seville (the show doesn't run Mondays) &mdash; so today is a lazy morning, Mercado Central browse <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercado+Central+de+Abastos+Cadiz" target="_blank">[map]</a>, afternoon arrival, Plaza de Espa&ntilde;a rowboat at dusk (verified operating: &euro;6/35 min, cash).</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">S</span><span class="bullet-text">Stay (3 options) / Supermarkets / Eat / Shop — C&aacute;diz</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail">
+        <p><strong>Stay:</strong> 1) <a href="https://paradores.es/en/parador-de-cadiz" target="_blank">Parador de C&aacute;diz</a> &mdash; on the sea at the old town's tip, outdoor pool, ~&euro;105+, free cancel 72h; the kid-correct pick, book first <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parador+de+Cadiz" target="_blank">[map]</a>. 2) <a href="https://www.airbnb.com/rooms/51567952" target="_blank">Casa Playa Caleta</a> (Airbnb, opened &amp; verified) &mdash; 2BR/4 beds, washer, 4 min to La Caleta, 5.0/12 reviews (ask about stairs/lift). 3) <a href="https://www.airbnb.com/rooms/44191438" target="_blank">C&aacute;diz Time 1</a> (Airbnb, verified) &mdash; 50 m from La Caleta, sleeps 4, washer, <strong>lift</strong>, high chair, 4.54/169.</p>
+        <p><strong>Supermarkets:</strong> Dia, C. Virgen de la Palma 8 (in La Vi&ntilde;a, the street to the beach) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Dia+Calle+Virgen+de+la+Palma+Cadiz" target="_blank">[map]</a> &middot; Carrefour Express, C. Sopranis 1 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Calle+Sopranis+Cadiz" target="_blank">[map]</a> &middot; Mercado Central (Plaza Libertad) for fresh everything &mdash; the fish hall doubles as a free aquarium.</p>
+        <p><strong>Eat:</strong> Las Flores freidur&iacute;a &middot; Casa Manteca &middot; <a href="https://www.google.com/maps/search/?api=1&query=El+Faro+de+Cadiz" target="_blank">El Faro [map]</a> for the one proper meal &mdash; order tortillitas de camarones.</p>
+        <p><strong>Shop:</strong> Calle Ancha + Columela <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Calle+Ancha+Cadiz" target="_blank">[map]</a>; buy beach gear here cheap. <strong>Fallback:</strong> Parque Genov&eacute;s grotto-and-playground <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parque+Genoves+Cadiz" target="_blank">[map]</a>.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Seville — D6-D9 (3 nights)</div>
+
+<div class="card" data-category="4">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Base 3</span><span class="badge badge-amber">Flamenco venue changed after review</span></div>
+    <h3 class="card-title">Seville: horses on Tuesday, peacocks on Wednesday</h3>
+    <p class="card-subtitle">Base: Arenal / Santa Cruz edge, pool mandatory &middot; <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=El+Arenal+Sevilla" target="_blank">[map]</a> &middot; Feria 2027 = mid-April, prices normal by May</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="warn"><p><strong>Review finding:</strong> La Casa del Flamenco (v1 pick) does <strong>not admit under-6s</strong>. Swapped to the <strong>Museo del Baile Flamenco</strong> show &mdash; children welcome with an adult, under-6 free; still email ahead to confirm seating a 5-year-old. Also: the Alc&aacute;zar's official ticket site is <a href="https://www.alcazarsevilla.org" target="_blank">alcazarsevilla.org</a> &mdash; the old sacatuentrada URL now serves other venues; there is <strong>no gardens-only ticket</strong> (kids are free either way; go at opening and treat it as a garden visit).</p></div>
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D7</span><span class="bullet-text">Tue — Jerez: the dancing horses, 12:00 (child 4-13 admitted, &euro;16-21)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Train Seville&rarr;Jerez ~1h. "C&oacute;mo bailan los caballos andaluces" at the Real Escuela (<a href="https://www.realescuela.org" target="_blank">realescuela.org</a>): Tue/Thu (some Fri) at 12:00, ~90 min, adult &euro;25-50 by zone, child rate applies from age 4 &mdash; book zone seats ahead <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Real+Escuela+Andaluza+del+Arte+Ecuestre+Jerez" target="_blank">[map]</a>. One adult slips out for a sherry bodega tasting after; back in Seville for the evening. Note the Feria del Caballo ends May 1, 2027 &mdash; mid-May Jerez is calm.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D8</span><span class="bullet-text">Wed — Alc&aacute;zar at opening + river cruise + Museo del Baile flamenco</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p><a href="https://www.alcazarsevilla.org" target="_blank">Alc&aacute;zar</a> (~&euro;15.50, kids free with their own reserved ticket): gardens-first — peacocks, fountains, maze; 90 minutes and out before the heat. Pool siesta. 5pm Guadalquivir cruise with Cruceros Torre del Oro (~&euro;20, <strong>0-5 free</strong>, hourly) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Cruceros+Torre+del+Oro+Sevilla" target="_blank">[map]</a>. Early evening: <a href="https://www.museodelbaileflamenco.com" target="_blank">Museo del Baile Flamenco</a> show &mdash; kid-admitting, central <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Museo+del+Baile+Flamenco+Sevilla" target="_blank">[map]</a>; email first to confirm the 5yo.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D9</span><span class="bullet-text">Thu — Mar&iacute;a Luisa quadricycle morning, decision point, train to Granada</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Verified: 4-seater family quadricycles rent beside Plaza de Espa&ntilde;a (~&euro;15/hr, restricted to the plaza + Mar&iacute;a Luisa park &mdash; which is exactly where you want to be) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Alquiler+Ciclos+Plaza+de+Espana+Sevilla" target="_blank">[map]</a>. Ice cream at <a href="https://www.google.com/maps/search/?api=1&query=Heladeria+Rayas+Sevilla" target="_blank">Rayas [map]</a>. Then the <strong>escape-valve decision</strong> (keep Granada refundable till here), and if GO: one of ~3 daily direct trains to Granada, 2h32-45.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">S</span><span class="bullet-text">Stay (3 options, pools verified) / Supermarkets / Eat / Shop — Seville</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail">
+        <p><strong>Stay:</strong> 1) <a href="https://www.lascasasdelajuderiasevilla.com/en/" target="_blank">Las Casas de la Juder&iacute;a</a> &mdash; Santa Cruz labyrinth of 40 patios (a kid's maze), rooftop pool + jacuzzi open May-Oct, max 1 extra bed <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Las+Casas+de+la+Juderia+Sevilla" target="_blank">[map]</a>. 2) <a href="https://www.hotelbecquer.com" target="_blank">Hotel Becquer</a> (Arenal) &mdash; rooftop plunge pool with cathedral views; pool is cool-off-size, not swim-size <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Becquer+Sevilla" target="_blank">[map]</a>. 3) <a href="https://www.booking.com/hotel/es/casa-alhaja.en-gb.html" target="_blank">Casa Alhaja by Shiadu</a> (Alfalfa) &mdash; boutique with outdoor pool + terrace, 9.2; confirm a triple/family room. (Vincci La R&aacute;bida has no pool &mdash; excluded.)</p>
+        <p><strong>Supermarkets:</strong> Carrefour Express, C. Harinas 7 (Arenal, 9:30-22:30 daily) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Calle+Harinas+Sevilla" target="_blank">[map]</a> &middot; Supermercados MAS, C. del Rosario 4 (Santa Cruz side) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Supermercados+MAS+Calle+Rosario+Sevilla" target="_blank">[map]</a> &middot; Carrefour Express by the bullring, C. Antonia D&iacute;az 31.</p>
+        <p><strong>Eat:</strong> <a href="https://www.google.com/maps/search/?api=1&query=El+Rinconcillo+Sevilla" target="_blank">El Rinconcillo [map]</a> (est. 1670 &mdash; go at 1pm opening) &middot; Bodega Santa Cruz "Las Columnas" &middot; Bar Alfalfa &middot; Triana market stalls <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercado+de+Triana+Sevilla" target="_blank">[map]</a>.</p>
+        <p><strong>Shop:</strong> Calle Sierpes (fans, kid-size flamenco gear) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Calle+Sierpes+Sevilla" target="_blank">[map]</a> &middot; Cer&aacute;mica Triana tiles. <strong>Fallback:</strong> Mar&iacute;a Luisa park. (Isla M&aacute;gica runs Wed/Thu only midweek in May &mdash; D8 qualifies if the kid stages a coup.)</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Granada — D9-D11 (2 nights)</div>
+
+<div class="card" data-category="5">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Base 4</span><span class="badge badge-amber">Alhambra: book Feb-Mar 2027</span></div>
+    <h3 class="card-title">Granada: gardens ticket, science park, free tapas — then fly out</h3>
+    <p class="card-subtitle">Base: Plaza Nueva / Realejo &middot; <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Plaza+Nueva+Granada" target="_blank">[map]</a> &middot; Alhambra bus is C30/C32 from Plaza Isabel la Cat&oacute;lica, &euro;1.60</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D10</span><span class="bullet-text">Fri — Generalife gardens ticket (&euro;10.61, under-12 free) + Parque de las Ciencias</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Verified: the <strong>"Gardens, Generalife and Alcazaba" ticket</strong> exists and skips the Nasrid Palaces &mdash; &euro;10.61 adult, <strong>under-12 free but each child needs their own named ticket</strong> reserved with yours (QRs are checked). Official channel only: <a href="https://tickets.alhambra-patronato.es" target="_blank">tickets.alhambra-patronato.es</a>; May dates sell out 1-2 months ahead (returns re-release nightly ~00:01 CET). Morning: fountains, water staircases, Alcazaba ramparts (a real fort for him). Afternoon: <a href="https://www.parqueciencias.com" target="_blank">Parque de las Ciencias</a> &mdash; &euro;10 adult (+BioDomo combo &euro;17), closed Mondays (today is Friday by design): butterfly house, twice-daily raptor flight demos, hands-on halls <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parque+de+las+Ciencias+Granada" target="_blank">[map]</a>. Sunset: C32 minibus up to Mirador de San Nicol&aacute;s <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mirador+de+San+Nicolas+Granada" target="_blank">[map]</a>.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D11</span><span class="bullet-text">Sat — Vueling GRX&rarr;VLC, 1h05 (the leg that was a 6h train in v1)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>New route (from Mar 2027), Tue/Thu/Sat in May &mdash; book on <a href="https://www.vueling.com" target="_blank">vueling.com</a> when the schedule loads; morning flight lands you in Valencia for a Turia-and-Gulliver afternoon. <strong>Named fallback</strong> (new-route risk): Renfe via Madrid, GRX&rarr;MAD 3h15 + MAD&rarr;VLC 1h50 (~5.5-6h door-to-door) &mdash; still beats the one daily via-C&oacute;rdoba connection (6h20). Lazy morning first: Alcaicer&iacute;a bazaar lanes <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Alcaiceria+Granada" target="_blank">[map]</a> for lanterns and a pocket-money trinket.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">S</span><span class="bullet-text">Stay (3 options) / Supermarkets / Eat / Shop — Granada</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail">
+        <p><strong>Stay:</strong> 1) <a href="https://www.airbnb.com/rooms/49561238" target="_blank">Bibo Suites Plaza Nueva</a> (Airbnb) &mdash; 2BR + sofa bed, balcony over the square itself. 2) <a href="https://www.airbnb.com/rooms/24614040" target="_blank">ChezmoiHomes Plaza Nueva Penthouse</a> (Airbnb) &mdash; 2BR, sleeps 6, 1 min from the cathedral. 3) <a href="https://www.hotelcasa1800granada.com/en/" target="_blank">Hotel Casa 1800 Granada</a> &mdash; boutique at the Albaic&iacute;n's foot, guest afternoon tea; some rooms tight for 3 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Casa+1800+Granada" target="_blank">[map]</a>. Wildcard: <a href="https://paradores.es/en/parador-de-granada" target="_blank">Parador de Granada</a> &mdash; the only hotel <em>inside</em> the Alhambra walls, ~&euro;380-560/night in May, books 8-12 months out; one "castle night" if the budget smiles.</p>
+        <p><strong>Supermarkets:</strong> Carrefour Express, <strong>Plaza Nueva 2</strong> (on the square) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Plaza+Nueva+Granada" target="_blank">[map]</a> &middot; Covir&aacute;n, C. Moral de la Magdalena 3 (Realejo side).</p>
+        <p><strong>Eat:</strong> free-tapas rule here &mdash; <a href="https://www.google.com/maps/search/?api=1&query=Bodegas+Castaneda+Granada" target="_blank">Bodegas Casta&ntilde;eda [map]</a>, Los Diamantes (fried fish chaos), ice cream at <a href="https://www.google.com/maps/search/?api=1&query=Heladeria+Los+Italianos+Granada" target="_blank">Los Italianos [map]</a> (order the cassata in a cone), Arab sweets + tea on Calder&iacute;a Nueva.</p>
+        <p><strong>Shop:</strong> Alcaicer&iacute;a (old silk market) &mdash; lanterns, taracea inlay boxes. <strong>Fallback:</strong> the science park absorbs any half-day; Plaza Bib-Rambla carousel + churros.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Valencia — D11-D14 (3 nights)</div>
+
+<div class="card" data-category="6">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Base 5</span><span class="badge badge-secondary">Gulliver verified OPEN (reopened Oct 2026)</span></div>
+    <h3 class="card-title">Valencia: the kid capital — Oceanogr&agrave;fic, Bioparc, Gulliver, the lagoon</h3>
+    <p class="card-subtitle">Base: Ruzafa / Turia edge &middot; <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Ruzafa+Valencia" target="_blank">[map]</a> &middot; under-10s ride Metrovalencia free with a ticketed adult</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D12</span><span class="bullet-text">Sun — Oceanogr&agrave;fic full day (adult ~&euro;36-42, child 4-12 ~&euro;27-31, dolphin shows included)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Verified on the official site: timed entry (your slot = earliest entry, stay till close), daytime dolphin presentations included in general admission (~4-5 daily &mdash; check times at the gate first and plan around one). Book: <a href="https://www.oceanografic.org/en/" target="_blank">oceanografic.org</a>; the +Hemisf&egrave;ric combo (~+&euro;2) adds the IMAX dome as a sit-down closer <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Oceanografic+Valencia" target="_blank">[map]</a>. The City of Arts' shallow pools and white shells are the playground around it. Ruzafa dinner.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D13</span><span class="bullet-text">Mon — Bioparc (child 4-12 ~&euro;23.50) + Malvarrosa paella + Albufera sunset boat (&euro;7/&euro;4)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p><a href="https://www.bioparcvalencia.es" target="_blank">Bioparc</a> at opening (~&euro;29.50 adult / &euro;23.50 child, under-4 free) &mdash; lemurs on the path, gorillas behind waterfalls, ~3h <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bioparc+Valencia" target="_blank">[map]</a>. Tram to Malvarrosa: beach + late lunch at <a href="https://www.google.com/maps/search/?api=1&query=Casa+Carmela+Valencia" target="_blank">Casa Carmela [map]</a> (wood-fired paella &mdash; book) or La Pepica. Evening: taxi ~30 min to El Palmar &mdash; Albufera boats are mostly walk-up (&euro;5/&euro;3; sunset &euro;7/&euro;4, 40-45 min; bookable: <a href="https://paseosenbarcaelbesso.es" target="_blank">paseosenbarcaelbesso.es</a>) &mdash; herons, rice paddies, the trip's quiet high point <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Embarcadero+El+Palmar+Albufera" target="_blank">[map]</a>.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D14</span><span class="bullet-text">Tue — Turia bikes + Gulliver, horchata ritual, Euromed to Barcelona (~3h)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Gulliver (free) verified open &mdash; reopened Oct 2026 after works, but it closes episodically: re-check the week before <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parque+Gulliver+Valencia" target="_blank">[map]</a>. Bikes with kid seats: <a href="https://www.turiabike.com" target="_blank">TuriaBike</a> (kid seats + kids' bikes) or Valencia Bike Rent (baby seat &euro;3, trailer &euro;10/day). Horchata + fartons at <a href="https://www.google.com/maps/search/?api=1&query=Horchateria+Santa+Catalina+Valencia" target="_blank">Santa Catalina [map]</a>. Afternoon: <strong>Renfe Euromed ~2h59</strong> (<a href="https://www.renfe.com/es/en" target="_blank">renfe.com</a>, from ~&euro;4-28) &mdash; verified faster than Iryo/Ouigo on this corridor (they run ~4h30 inland routings; cheap but wrong with a 5yo).</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">S</span><span class="bullet-text">Stay (3 options) / Supermarkets / Eat / Shop — Valencia</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail">
+        <p><strong>Stay:</strong> 1) <a href="https://www.booking.com/hotel/es/ruzafa-market-ii.en-gb.html" target="_blank">Apartment Ruzafa Market I/II</a> &mdash; 9.3, family rooms, in-barrio. 2) <a href="https://www.booking.com/hotel/es/apartamento-ruzafa-centro-ii.en-gb.html" target="_blank">Apartamento Ruzafa Centro II</a> &mdash; 9.0/48 reviews, 2BR. 3) <a href="https://www.hotelvalencialasarenas.com/en/" target="_blank">Las Arenas Balneario Resort</a> &mdash; 5*GL beachfront with serious pools, from ~&euro;164: the splurge that turns Valencia into a resort stop <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Las+Arenas+Valencia" target="_blank">[map]</a>. (Two opened-and-checked Ruzafa Airbnbs failed the lift test &mdash; walk-ups with a tired 5yo vetoed.)</p>
+        <p><strong>Supermarkets:</strong> Mercadona, C. Sueca 56 (Ruzafa) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercadona+Calle+Sueca+Valencia" target="_blank">[map]</a> &middot; Consum, C. Sueca 34 &middot; near City of Arts: Mercadona in Aqua Multiespacio basement, C. Menorca 19 (Mon-Sat 10-22) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercadona+Aqua+Multiespacio+Valencia" target="_blank">[map]</a>.</p>
+        <p><strong>Eat:</strong> Casa Carmela / La Pepica (beach paella, lunch only) &middot; Central Bar by Ricard Camarena inside <a href="https://www.google.com/maps/search/?api=1&query=Mercado+Central+Valencia" target="_blank">Mercado Central [map]</a> &middot; horchata at Santa Catalina.</p>
+        <p><strong>Shop:</strong> Mercado Central (train-picnic HQ) &middot; Mercado de Col&oacute;n (modernista caf&eacute;s) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercado+de+Colon+Valencia" target="_blank">[map]</a> &middot; Plaza Redonda haberdashery ring. <strong>Fallback:</strong> the Turia itself &mdash; 9 km of playgrounds.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Barcelona — D14-D16 (2 nights)</div>
+
+<div class="card" data-category="7">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-primary">Base 6</span><span class="badge badge-amber">Tibidabo = weekends only in May (lost to the locks)</span></div>
+    <h3 class="card-title">Barcelona: the finale — Park G&uuml;ell, sand, and a nose-shaped popsicle</h3>
+    <p class="card-subtitle">Base: Eixample / Passeig de Gr&agrave;cia &middot; <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Passeig+de+Gracia+Barcelona" target="_blank">[map]</a> &middot; Verified: MotoGP is June 11-13 — no May price spike; Font M&agrave;gica running again (Thu-Sat 21:00)</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D15</span><span class="bullet-text">Wed — Park G&uuml;ell first slot (under-7 free) + Barceloneta + Rocambolesc + Font M&agrave;gica question</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p><a href="https://parkguell.barcelona/en" target="_blank">Park G&uuml;ell</a>: online-only timed entry (&euro;18 adult, <strong>under-7 free but still needs a ticket</strong>) &mdash; book the first morning slot: mosaic dragon, gingerbread houses, city views. Lunch at Ciudad Condal or Cervecer&iacute;a Catalana at 12:45 sharp (beats the queue) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Ciudad+Condal+Barcelona" target="_blank">[map]</a>. Afternoon: Barceloneta or quieter Bogatell sand <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Platja+del+Bogatell+Barcelona" target="_blank">[map]</a>; Sagrada Fam&iacute;lia from outside en route (interior &euro;26, under-11 free, <a href="https://sagradafamilia.org/en/tickets" target="_blank">sagradafamilia.org</a> &mdash; only if the day is going suspiciously well). Gelato: <a href="https://www.google.com/maps/search/?api=1&query=Rocambolesc+Barcelona" target="_blank">Rocambolesc [map]</a>. Rainy swap: <a href="https://www.aquariumbcn.com/en/" target="_blank">L'Aqu&agrave;rium</a> shark tunnel (~&euro;31 adult / &euro;24 child 5-10) + Ciutadella rowboats (verified operating, &euro;7/30 min). If the trip ever re-dates to include a weekend here: <a href="https://www.tibidabo.cat/en" target="_blank">Tibidabo</a> (&euro;39 / &euro;15.50 under 120cm, funicular included) reclaims its slot.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">D16</span><span class="bullet-text">Thu — fly BCN &rarr; BLR</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Aerobus to T1/T2: &euro;7.45 single, every 5-10 min from Pl. Catalunya, 25-35 min, under-4 free &mdash; easier than the metro with luggage and a kid; taxi ~&euro;35-40 if the morning says so.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">S</span><span class="bullet-text">Stay (3 options) / Supermarkets / Eat / Shop — Barcelona</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail">
+        <p><strong>Stay:</strong> 1) <a href="https://www.h10hotels.com/en/barcelona-hotels/h10-casa-mimosa" target="_blank">H10 Casa Mimosa</a> &mdash; same block as La Pedrera, family rooms (sofa-bed for 3), garden + pool (site opened &amp; verified) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=H10+Casa+Mimosa+Barcelona" target="_blank">[map]</a>. 2) <a href="https://www.ericvokel.com/en/apartments-barcelona/sagrada-familia-suites" target="_blank">Eric V&ouml;kel Sagrada Fam&iacute;lia Suites</a> &mdash; Nordic apart-hotel, full kitchens (3 BCN buildings; Gran Via location is the most central). 3) <a href="https://www.booking.com/hotel/es/paseo-de-gracia-apartments-barcelona.en-gb.html" target="_blank">Aspasios Paseo de Gracia Apartments</a> &mdash; 3 min off Pg. de Gr&agrave;cia, kitchens + family rooms.</p>
+        <p><strong>Supermarkets:</strong> Carrefour Express, C. Bail&egrave;n 33 (open Sundays) <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Carrefour+Express+Carrer+de+Bailen+Barcelona" target="_blank">[map]</a> &middot; Mercadona, C. Ind&uacute;stria 127 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Mercadona+Carrer+Industria+Barcelona" target="_blank">[map]</a> &middot; Carrefour Express, C. Marina 265.</p>
+        <p><strong>Eat:</strong> Ciudad Condal / Cervecer&iacute;a Catalana &middot; <a href="https://www.google.com/maps/search/?api=1&query=El+Nacional+Barcelona" target="_blank">El Nacional [map]</a> (four restaurants, one roof, everyone wins) &middot; La Boqueria juice stalls &middot; Rocambolesc.</p>
+        <p><strong>Shop:</strong> Passeig de Gr&agrave;cia &middot; El Born indie kids' stores &middot; <a href="https://www.google.com/maps/search/?api=1&query=Casa+Gispert+Barcelona" target="_blank">Casa Gispert [map]</a> (1851 nut-roasters, edible gifts) &middot; Bar&ccedil;a store if football has struck. <strong>Fallback:</strong> Ciutadella park &mdash; rowboat + mammoth statue.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Adversarial Review — What Changed in v2</div>
+
+<div class="card" data-category="8">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+    <div class="card-meta"><span class="badge badge-red">Review log</span><span class="badge badge-muted">6 research agents + 1 verifier, Nov 2026</span></div>
+    <h3 class="card-title">Verified findings that changed the plan (and what v1 got wrong)</h3>
+    <p class="card-subtitle">10 plan-critical claims checked: 9 confirmed, 1 refuted</p>
+    <span class="card-toggle">&#9662;</span>
+  </div>
+  <div class="card-body">
+    <div class="bullets-container">
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">1</span><span class="bullet-text">Granada&rarr;Valencia: v1 said "train via Madrid ~5.5h" — reality: fly Vueling 1h05 (new route), train fallback</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>No direct train exists; the via-C&oacute;rdoba connection is ~6h20 (one daily) and via-Madrid sums to ~5.5-6h. Vueling's GRX-VLC route launches Mar 2027, Tue/Thu/Sat in May. This single finding reshaped the calendar (Saturday flight = Wednesday landing).</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">2</span><span class="bullet-text">Madrid: Retiro lake drained 2027 + Teleférico closed since 2022 — v1's two kid anchors were both broken</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>City hall confirmed the Estanque Grande renovation (no boats during works) and the Palacio de Cristal is also closed. Telef&eacute;rico reopening is promised for "end 2026/Q1 2027" but unverified. v2 moves boating to the Casa de Campo lake and treats the Telef&eacute;rico as a March-2027 re-check, not a plan.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">3</span><span class="bullet-text">Seville: v1's flamenco venue doesn't admit under-6s; v1's Alc&aacute;zar ticket URL is dead; no gardens-only ticket exists</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>La Casa del Flamenco bars under-6s (confirmed from the venue's own responses) &mdash; swapped to Museo del Baile Flamenco (children welcome, under-6 free, email to confirm). Official Alc&aacute;zar sales moved to alcazarsevilla.org. The "book the gardens ticket" advice from the Iberia plan doesn't apply to the Alc&aacute;zar (only the Alhambra has that ticket type) &mdash; kids are free there regardless.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">4</span><span class="bullet-text">Day-of-week engineering is real: four hard locks, one casualty (Tibidabo)</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>Jerez show Tue/Thu &middot; Vueling Tue/Thu/Sat &middot; science park closed Mon &middot; Tibidabo weekends-only. A Wednesday landing satisfies three; Tibidabo cannot fit a 2-night midweek Barcelona stay &mdash; it returns only if Granada gets dropped at the D9 valve (Barcelona then gains a weekend night). Also verified harmless: MotoGP Barcelona is June 11-13, 2027 (v1 feared a May clash &mdash; refuted); Feria de Jerez ends May 1; Seville Feria is mid-April.</p></div>
+      </div>
+      <div class="bullet" onclick="event.stopPropagation(); this.classList.toggle('expanded')">
+        <div class="bullet-summary"><span class="bullet-num">5</span><span class="bullet-text">Still-open items for a later pass</span><span class="bullet-arrow">&#9662;</span></div>
+        <div class="bullet-detail"><p>(a) BLR&rarr;MAD / BCN&rarr;BLR fare check and lock &mdash; not yet priced. (b) Vueling May 2027 schedule not yet loaded &mdash; book when it opens; confirm the Saturday rotation. (c) Telef&eacute;rico + Retiro lake status re-check in March 2027. (d) Gulliver park status re-check the week before travel (closes episodically). (e) Museo del Baile Flamenco: email confirmation for the 5yo. (f) Hotel/apartment availability for the exact 12-27 May window &mdash; the links here are live listings as of Nov 2026, not holds. (g) /travelapp Trip OS JSON once bookings land.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center; color:var(--text-muted); font-size:0.75rem; padding:12px 0 32px;">
+v2 researched &amp; adversarially reviewed 2026-11-29 &middot; 6 city research agents + 1 refuter agent &middot; all prices as-of-Nov-2026 &middot; supersedes v1 and spain-15n-options.html &middot; example dates: Wed 12 May &rarr; Thu 27 May 2027
+</p>
+
+</div>
+
+<script>
+let activeFilter = 0;
+
+function filterItems() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const cat = parseInt(card.dataset.category || '0');
+    const matchSearch = !q || text.includes(q);
+    const matchCat = activeFilter === 0 || cat === activeFilter;
+    card.style.display = (matchSearch && matchCat) ? '' : 'none';
+  });
+}
+
+function filterCategory(c) {
+  activeFilter = c;
+  document.querySelectorAll('.controls button[data-filter]').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-filter="${c}"]`).classList.add('active');
+  filterItems();
+}
+
+function expandAll() {
+  document.querySelectorAll('.card').forEach(c => { if (c.style.display !== 'none') c.classList.add('open'); });
+}
+
+function collapseAll() {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.bullet').forEach(b => b.classList.remove('expanded'));
+}
+
+// Commenting — posts to feedback server (relative URL so it works over Tailscale)
+(function(){
+  const FEEDBACK_URL = '/feedback';
+  document.querySelectorAll('.bullet').forEach(bullet => {
+    const btn = document.createElement('button');
+    btn.className = 'comment-btn';
+    btn.textContent = 'Comment';
+    btn.onclick = function(e) {
+      e.stopPropagation();
+      if (bullet.querySelector('.comment-form')) return;
+      const form = document.createElement('div');
+      form.className = 'comment-form';
+      form.innerHTML = '<textarea placeholder="Your feedback..."></textarea><button type="button">Send</button>';
+      form.querySelector('button').onclick = function(ev) {
+        ev.stopPropagation();
+        const text = form.querySelector('textarea').value.trim();
+        if (!text) return;
+        const card = bullet.closest('.card');
+        const payload = {
+          comment: text,
+          section: card ? card.querySelector('.card-title')?.textContent || '' : '',
+          target: bullet.querySelector('.bullet-text')?.textContent?.slice(0, 200) || '',
+          bullet_num: bullet.querySelector('.bullet-num')?.textContent || ''
+        };
+        fetch(FEEDBACK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })
+          .then(r => { if(r.ok){ form.remove(); showToast('Feedback sent!'); } else { showToast('Error sending feedback'); } })
+          .catch(() => showToast('Server not running'));
+      };
+      bullet.appendChild(form);
+      form.querySelector('textarea').focus();
+    };
+    bullet.querySelector('.bullet-summary').appendChild(btn);
+  });
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'comment-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+})();
+</script>
+</body>
+</html>
